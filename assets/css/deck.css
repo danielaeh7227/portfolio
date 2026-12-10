@@ -21,8 +21,8 @@ body.deck { background: #0b0b0c; overflow: hidden; }
 .slide:not(.dark):not(:has(.label)) .label { color: #8a8a8a; }
 .slide.qq .label, .slide.wcp .label, .slide.myben .label, .slide.dark .label { color: rgba(255,255,255,.7); }
 .slide.qq .label b, .slide.wcp .label b, .slide.myben .label b, .slide.dark .label b { color: #ff8c8c; }
-.mark { position: absolute; top: 36px; right: 96px; font: 700 26px var(--serif); letter-spacing: -.04em; }
-.mark span { color: var(--red); }
+.mark { position: absolute; top: 34px; right: 96px; height: 40px; width: auto; }
+.slide.dark .mark, .slide.qq .mark, .slide.wcp .mark, .slide.myben .mark { filter: invert(1); }
 
 /* Type */
 .slide h2 { font-size: 76px; margin: 40px 0 28px; max-width: 1300px; }

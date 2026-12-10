@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg role="img" aria-label="D/A" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 36.1997 32.0683" version="1.2">
+<defs>
+<clipPath id="clip1">
+  <path d="M 16 6 L 35.300781 6 L 35.300781 27 L 16 27 Z M 16 6 "/>
+</clipPath>
+<clipPath id="clip2">
+  <path d="M 0.121094 0 L 20 0 L 20 31.164062 L 0.121094 31.164062 Z M 0.121094 0 "/>
+</clipPath>
+</defs>
+<g id="surface1">
+<g clip-path="url(#clip1)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 16.917969 26.011719 L 19.476562 26.011719 L 26.175781 11.914062 L 32.742188 26.011719 L 35.300781 26.011719 L 26.175781 6.90625 Z M 16.917969 26.011719 "/>
+</g>
+<g clip-path="url(#clip2)" clip-rule="nonzero">
+<path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 3.339844 23.832031 L 2.503906 23.832031 L 2.503906 9.085938 L 3.339844 9.085938 C 7.726562 9.085938 11.519531 10.601562 12.234375 14.976562 L 8.355469 22.925781 C 6.898438 23.546875 5.179688 23.832031 3.339844 23.832031 M 19.535156 0 L 13.746094 11.875 C 12.019531 8.554688 8.320312 6.90625 4.074219 6.90625 L 0.121094 6.90625 L 0.121094 26.011719 L 4 26.011719 C 5.058594 26.011719 6.054688 25.875 7.015625 25.675781 L 4.339844 31.164062 L 4.648438 31.164062 L 19.84375 0 Z M 19.535156 0 "/>
+</g>
+</g>
+</svg>

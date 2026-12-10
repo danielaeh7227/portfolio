@@ -24,8 +24,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.05; let
 p { margin: 0 0 12px; }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
-.mono { font: 700 22px var(--serif); text-decoration: none; letter-spacing: -.04em; }
-.mono span { color: var(--red); }
+.mono { display: inline-flex; align-items: center; text-decoration: none; }
+.mono img { height: 30px; width: auto; }
+:root[data-theme=dark] .mono img { filter: invert(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .mono img { filter: invert(1); } }
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid currentColor; font: 600 15px var(--sans); text-decoration: none; background: none; color: inherit; cursor: pointer; }
 .btn.solid { background: var(--red); border-color: var(--red); color: #fff; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
