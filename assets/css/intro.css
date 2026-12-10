@@ -1,0 +1,37 @@
+/* Intro: short slides about Daniel's background, in the same style as the Showcases.
+   Uses showcase.css for the stage, the two animated layers, parallax and controls.
+   Positions are in the 1920 x 1080 frame. */
+.intro .txt, .intro .layer.front { font-family: "Bodoni MT", "Bodoni Moda", "Bodoni 72", Didot, serif; color: #111; }
+
+/* Back layer: one picture per slide */
+.intro .shot { position: absolute; top: 120px; right: 100px; width: 900px; height: 840px; object-fit: cover; display: block; }
+.intro .shot.fit { object-fit: contain; }
+.intro .shot.wide { top: 200px; height: 680px; }
+.intro .cem { position: absolute; left: 0; top: 50px; width: 895px; height: 980px; object-fit: cover; object-position: left center; display: block; }
+
+/* Front layer: the text column */
+.intro .col { position: absolute; left: 140px; top: 540px; width: 760px; transform: translateY(-50%); }
+.intro .col.right { left: 1060px; width: 720px; }
+.intro .col.wide { width: 1400px; }
+.intro .label { font-size: 16px; letter-spacing: .12em; color: #5e5e5e; margin: 0 0 22px; }
+.intro .label b { color: #111; font-weight: 700; margin-right: 18px; }
+.intro .yr { font-size: 16px; letter-spacing: .12em; color: #b9b9b9; margin: 0 0 54px; }
+.intro .rule { width: 30px; height: 2px; background: #ff0000; margin: 0 0 34px; }
+.intro h1, .intro h2 { font-weight: 400; margin: 0 0 40px; letter-spacing: .02em; line-height: 1.18; }
+.intro h1 { font-size: 64px; }
+.intro h2 { font-size: 46px; }
+.intro h2.big { font-size: 60px; }
+.intro .lede { font-size: 22px; line-height: 1.6; letter-spacing: .06em; margin: 0 0 34px; color: #333; }
+.intro ul { list-style: none; margin: 0; padding: 0; }
+.intro li { font-size: 18px; line-height: 1.75; letter-spacing: .06em; padding-left: 26px; position: relative; margin: 0 0 10px; }
+.intro li::before { content: "_"; position: absolute; left: 0; color: #ed220b; }
+
+/* Numbers */
+.intro .stats { display: flex; gap: 56px; margin: 0 0 46px; }
+.intro .stat b { display: block; font-size: 58px; font-weight: 400; letter-spacing: .02em; line-height: 1; margin-bottom: 14px; }
+.intro .stat span { display: block; font-size: 15px; letter-spacing: .1em; color: #5e5e5e; line-height: 1.5; max-width: 220px; }
+
+/* Signature line at the foot of the first and last slides */
+.intro .sig { position: absolute; left: 1060px; bottom: 120px; display: flex; align-items: center; gap: 24px; font-size: 18px; letter-spacing: .2em; }
+.intro .sig i { display: block; width: 100px; height: 2px; background: #ff0000; }
+.intro .mark { position: absolute; left: 100px; top: 96px; height: 34px; }

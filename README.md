@@ -2,7 +2,8 @@
 
 A portfolio shopfront that works like a project review site: a home page with tabs of cards, each linking straight into the portfolio, and a speaker notes window for presenting.
 
-- **Home** (`index.html`): hero card with a career timeline, then tabs for About, Case studies and For UOB. Links open the portfolio at a specific page.
+- **Home** (`index.html`): hero card with a career timeline, then tabs for Intro, Case studies and For UOB. Links open the showcases at a specific page.
+- **Intro** (`intro.html`): eight short slides about Daniel's background, written from the opening introduction in the speaker notes, in the same style and with the same two-layer animation and notes window. Edit the text and notes directly in `intro.html`; layout is in `assets/css/intro.css`.
 - **Showcases** (`showcase.html`): the 50 pages of `danielang_designportfolio_2026.key`, rebuilt for the web. Each page has two layers: the background and pictures behind, the text, label boxes and rules in front. The layers animate in and out one after the other, and the front layer floats over the pictures as the pointer moves (parallax). Motion switches off for people who ask their system for reduced motion.
 - **Speaker notes** (`notes.html`): press **N** in the portfolio to open it in its own window. It follows the page you are on and shows the notes, suggested time, minutes left, the next page and an elapsed timer. Its arrow keys and buttons move the portfolio too.
 - `deck.html` and `portfolio.html` forward to `showcase.html`, so old links such as `deck.html#wcp` still land on the right page.
@@ -30,6 +31,7 @@ The text, line breaks and label box widths come from a PDF exported on a Mac tha
 ```
 portfolio/
 ├── index.html              Home: hero, tabs, cards
+├── intro.html              Intro slides (edit directly)
 ├── showcase.html           The Keynote pages (generated)
 ├── portfolio.html          Forwards to showcase.html
 ├── deck.html               Forwards old deck links to showcase.html
@@ -39,6 +41,7 @@ portfolio/
 │   │   ├── base.css        Shared colours, type, buttons
 │   │   ├── home.css        Home page
 │   │   ├── showcase.css    Page layers, animation, parallax, controls
+│   │   ├── intro.css       Intro slide layout
 │   │   └── notes.css       Speaker notes window
 │   ├── js/
 │   │   ├── home.js         Home tabs
