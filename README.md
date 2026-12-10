@@ -50,6 +50,7 @@ portfolio/
 │   │   └── notes.js        Notes window
 │   └── img/
 │       ├── brand/          Cement cover
+│       ├── intro/          Showcase thumbnails for the Intro slides
 │       └── pf/01 … pf/50/  Keynote pages: bg.jpg and pictures i1, i2 …
 ├── tools/                  Build script, page data, notes (not served)
 ├── src/worker.js           Cloudflare Worker: serves the site, optional sign-in
