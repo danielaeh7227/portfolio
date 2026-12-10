@@ -81,3 +81,4 @@
 .cases .wall.g5 .tile:first-child { grid-row: 1 / span 2; }
 /* One size for every result label */
 .cases .stat span, .cases .stats.rows .stat span, .cases .stats.grid3 .stat span { font-size: 19px; line-height: 1.45; }
+.cases .tile.top img { object-position: 50% 0; }
