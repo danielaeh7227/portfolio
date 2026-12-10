@@ -8,7 +8,9 @@
 /* Cover: cement panel left, logos, name and buttons right, as on the portfolio's opening page */
 .cover { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(24px, 4vw, 48px) 0 clamp(32px, 4vw, 56px); }
 .cement { aspect-ratio: 1 / 1.05; background: #9a9a98 url("../img/brand/cement-da-cover.jpg") center / cover no-repeat; }
-.intro .for { display: flex; align-items: center; gap: 16px; margin: 0 0 26px; flex-wrap: wrap; }
+.intro { align-self: stretch; display: flex; flex-direction: column; justify-content: center; position: relative; padding-bottom: 56px; }
+/* "Prepared for UOB | TMRW" sits under the buttons, flush with the foot of the cement panel */
+.intro .for { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 16px; margin: 0; flex-wrap: wrap; }
 .intro .for span { font: 400 12px var(--serif); letter-spacing: .16em; color: var(--mute); }
 .intro .for img { display: block; width: auto; }
 .intro .for .uob { height: 26px; }
@@ -20,7 +22,7 @@
 .intro .pitch { color: #444; max-width: 52ch; font-size: 14px; }
 .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 8px; }
 
-@media (max-width: 900px) { .cover { grid-template-columns: 1fr; } .cement { aspect-ratio: 16 / 10; } }
+@media (max-width: 900px) { .cover { grid-template-columns: 1fr; } .cement { aspect-ratio: 16 / 10; } .intro { padding-bottom: 0; } .intro .for { position: static; margin-top: 28px; } }
 /* Tabs */
 .tabs { display: flex; gap: 28px; border-bottom: 1px solid var(--rule); margin: 8px 0 28px; overflow-x: auto; }
 .tabs button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--mute); font: 400 13px var(--serif); letter-spacing: .24em; cursor: pointer; border-bottom: 1px solid transparent; margin-bottom: -1px; }

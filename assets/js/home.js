@@ -1,4 +1,4 @@
-// Home page tabs (Intro, Case studies, For UOB). Remembers the last tab in the URL hash.
+// Home page tabs (Intro, Case studies). Remembers the last tab in the URL hash.
 {
   const tabs = [...document.querySelectorAll('[role=tab]')];
   const select = (tab, focus) => {
