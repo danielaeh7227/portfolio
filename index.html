@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Ang portfolio review</title>
-<meta name="claude:search" content="A portfolio shopfront for a product design leader. A dark hero card with a red career timeline opens onto tabs of cards that link into a presentation deck: a chronological About section and three case studies. Similar to a project review hub or interview presentation site.">
+<meta name="claude:search" content="A portfolio shopfront for a product design leader in the style of a printed portfolio: a cement panel with an embossed monogram, a fine red career timeline from 2004 to the present, and tabs of cards that open a presentation deck with a chronological About section and three case studies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/img/da-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/home.css">
@@ -16,13 +16,16 @@
 
 <header class="top"><div class="in">
   <a class="mono" href="#top" aria-label="Daniel Ang, home"><img src="assets/img/da-logo.svg" alt="D/A"></a>
-  <a class="btn" href="https://www.linkedin.com/in/danielangmy/">LinkedIn ↗</a>
+  <a class="spaced" href="https://www.linkedin.com/in/danielangmy/">LinkedIn ↗</a>
 </div></header>
 
 <main class="page" id="top">
 
-  <section class="hero" aria-labelledby="name">
-    <div>
+  <!-- Cover -->
+  <section class="cover" aria-labelledby="name">
+    <div class="cement" role="img" aria-label="Cement wall with the D/A monogram"></div>
+    <div class="intro">
+      <p class="eyebrow spaced">Ang Eng Hoo, Daniel</p>
       <h1 id="name">Daniel Ang</h1>
       <p class="role">Head of Product Design · Fintech &amp; cross-border payments (WeChat Pay) · AI/AR &amp; consumer platforms (QQ) · Design systems, creative &amp; advertising</p>
       <p class="pitch">Twenty years turning complex technology into experiences people trust: from agency campaigns, to AI and AR on QQ, to WeChat Pay in Hong Kong and Malaysia.</p>
@@ -31,13 +34,14 @@
         <a class="btn" href="deck.html#overview">About</a>
         <a class="btn" href="deck.html#qq">Case studies</a>
       </div>
+      <nav class="tl" aria-label="Career timeline">
+        <a href="deck.html#y2004"><span class="yr">2004</span><span class="lb"><b>品牌与媒体</b><i>Branding &amp; Media</i></span></a>
+        <a href="deck.html#y2011" class="up"><span class="yr">2010</span><span class="lb"><b>广告</b><i>Advertising</i></span></a>
+        <a href="deck.html#y2015"><span class="yr">2015</span><span class="lb"><b>服务</b><i>Service</i></span></a>
+        <a href="deck.html#y2021" class="up"><span class="yr">2021</span><span class="lb"><b>金融科技</b><i>Financial Technology</i></span></a>
+        <a href="deck.html#y2026" class="end"><span class="yr">Present</span><span class="lb"><b>产品</b><i>Product</i></span></a>
+      </nav>
     </div>
-    <nav class="rail" aria-label="Career timeline">
-      <a href="deck.html#y2011"><img src="assets/img/work/2012-wunderman-land-rover-vde.jpg" alt="Land Rover Virtual Driving Experience"><i>2011</i><b>Wunderman</b></a>
-      <a href="deck.html#y2017"><img src="assets/img/work/2019-qq-chinese-new-year.jpg" alt="QQ Chinese New Year game"><i>2017</i><b>QQ</b></a>
-      <a href="deck.html#y2019"><img src="assets/img/cases/qq/cm-show-characters.jpg" alt="QQ CM Show"><i>2019</i><b>CM Show</b></a>
-      <a href="deck.html#y2021"><img src="assets/img/cases/wechat-pay/app-screens.jpg" alt="WeChat Pay HK"><i>2021</i><b>WeChat Pay</b></a>
-    </nav>
   </section>
 
   <div class="tabs" role="tablist" aria-label="Portfolio">
@@ -50,31 +54,31 @@
   <section class="panel" id="p-about" role="tabpanel" aria-labelledby="t-about">
     <div class="grid">
       <article class="card">
-        <span class="yr">2004 to 2011 · Kuala Lumpur</span>
+        <span class="yr">2004 — 2011 · Kuala Lumpur</span>
         <h3>Design, front-end and digital</h3>
         <p>Design studios, Carat Interactive / Isobar and Arachnid (M&amp;C Saatchi). Clients from AirAsia to OCBC.</p>
         <div class="links"><a href="deck.html#overview">Overview</a><a href="deck.html#y2004">Kuala Lumpur</a></div>
       </article>
       <article class="card">
-        <span class="yr">2011 to 2015 · Shanghai</span>
+        <span class="yr">2011 — 2015 · Shanghai</span>
         <h3>Wunderman Shanghai</h3>
         <p>Senior art director to associate creative director and creative technologist. Jaguar Land Rover, Ford, Citibank.</p>
         <div class="links"><a href="deck.html#y2011">Agency years</a></div>
       </article>
       <article class="card">
-        <span class="yr">2015 to 2019 · Tencent</span>
+        <span class="yr">2015 — 2019 · Tencent</span>
         <h3>Design Leader, ISUX and QQ</h3>
         <p>Qlippie and Qrobot, QQ VIP and Game Center, and a Chinese New Year game for 120M+ users.</p>
         <div class="links"><a href="deck.html#y2015">Smart hardware</a><a href="deck.html#y2017">QQ at scale</a></div>
       </article>
       <article class="card">
-        <span class="yr">2019 to 2021 · Tencent QQ</span>
+        <span class="yr">2019 — 2021 · Tencent QQ</span>
         <h3>Associate Design Director</h3>
         <p>AI, AR and avatars: QQ Lenses &amp; Effects and CM Show. A 30+ person team across three cities.</p>
         <div class="links"><a href="deck.html#y2019">At a glance</a><a href="deck.html#qq">Case 1</a></div>
       </article>
       <article class="card">
-        <span class="yr">2021 to 2026 · Tencent FiT</span>
+        <span class="yr">2021 — 2026 · Tencent FiT</span>
         <h3>Design Lead, Overseas e-Wallet</h3>
         <p>WeChat Pay HK and Malaysia: payments, design system and the compliant SVF licence exit.</p>
         <div class="links"><a href="deck.html#y2021">At a glance</a><a href="deck.html#wcp">Case 2</a></div>
@@ -91,23 +95,29 @@
   <!-- Case studies -->
   <section class="panel" id="p-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
     <div class="grid">
-      <article class="card case qq">
-        <span class="tag">Direct AI · Tencent QQ</span>
-        <h3>CM Show with QQ Lenses &amp; Effects</h3>
-        <p>3D avatars and camera effects with computer vision and generative AI.</p>
-        <div class="links"><a href="deck.html#qq">Context</a><a href="deck.html#qq-pipeline">Pipeline</a><a href="deck.html#qq-lenses">AI in the camera</a><a href="deck.html#qq-result">Lesson</a></div>
+      <article class="card case">
+        <div class="sw qq">Case 1 · Tencent QQ</div>
+        <div class="bd">
+          <h3>CM Show with QQ Lenses &amp; Effects</h3>
+          <p>3D avatars and camera effects with computer vision and generative AI.</p>
+          <div class="links"><a href="deck.html#qq">Context</a><a href="deck.html#qq-pipeline">Pipeline</a><a href="deck.html#qq-lenses">AI in the camera</a><a href="deck.html#qq-result">Lesson</a></div>
+        </div>
       </article>
-      <article class="card case wcp">
-        <span class="tag">Payments · Tencent FiT</span>
-        <h3>WeChat Pay HK, and the Malaysia SVF exit</h3>
-        <p>One trusted brand, cross-boundary payments, a design system with AI in the workflow, and a regulated wind-down.</p>
-        <div class="links"><a href="deck.html#wcp">Challenge</a><a href="deck.html#wcp-brand">Brand</a><a href="deck.html#wcp-crossborder">Cross-boundary</a><a href="deck.html#wcp-system">Design system</a><a href="deck.html#wcp-regulator">Regulator</a></div>
+      <article class="card case">
+        <div class="sw wcp">Case 2 · Tencent FiT</div>
+        <div class="bd">
+          <h3>WeChat Pay HK, and the Malaysia SVF exit</h3>
+          <p>One trusted brand, cross-boundary payments, a design system with AI in the workflow, and a regulated wind-down.</p>
+          <div class="links"><a href="deck.html#wcp">Challenge</a><a href="deck.html#wcp-brand">Brand</a><a href="deck.html#wcp-crossborder">Cross-boundary</a><a href="deck.html#wcp-system">Design system</a><a href="deck.html#wcp-regulator">Regulator</a></div>
+        </div>
       </article>
-      <article class="card case myben">
-        <span class="tag">Current · Studio20</span>
-        <h3>myBen, an AI benefits platform</h3>
-        <p>Three narrow AI roles, one rule: Ben flags, people decide.</p>
-        <div class="links"><a href="deck.html#myben">Context</a><a href="deck.html#myben-phases">Phases</a><a href="deck.html#myben-status">Where it stands</a></div>
+      <article class="card case">
+        <div class="sw myben">Case 3 · Studio20</div>
+        <div class="bd">
+          <h3>myBen, an AI benefits platform</h3>
+          <p>Three narrow AI roles, one rule: Ben flags, people decide.</p>
+          <div class="links"><a href="deck.html#myben">Context</a><a href="deck.html#myben-phases">Phases</a><a href="deck.html#myben-status">Where it stands</a></div>
+        </div>
       </article>
     </div>
   </section>

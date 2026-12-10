@@ -10,6 +10,36 @@
   // Number the slide labels automatically, e.g. "02"
   slides.forEach((s, n) => { const b = s.querySelector('.label b'); if (b) b.textContent = String(n + 1).padStart(2, '0'); });
 
+  // Career timeline along the foot of About slides, as in the printed portfolio.
+  // data-era on a slide picks which point is active (0 = 2004 ... 6 = Present).
+  const ERAS = [
+    ['2004', '品牌与媒体', 'Branding & Media'],
+    ['2010', '广告', 'Advertising'],
+    ['2015', '智能硬件', 'IoT'],
+    ['2017', '增值服务', 'Value Added Services'],
+    ['2019', '社交娱乐', 'Social Entertainment'],
+    ['2021', '金融科技', 'Financial Technology'],
+    ['Present', '产品', 'Product']
+  ];
+  slides.filter(s => s.dataset.era !== undefined).forEach(s => {
+    const on = +s.dataset.era;
+    const tl = document.createElement('div');
+    tl.className = 'stl';
+    tl.setAttribute('aria-hidden', 'true');
+    ERAS.forEach(([y, zh, en], k) => {
+      const pt = document.createElement('div');
+      const last = k === ERAS.length - 1;
+      pt.className = 'pt' + (k === on ? ' on' : '') + (last ? ' end' : '');
+      if (!last) pt.style.left = `${(k / (ERAS.length - 1)) * 100}%`;
+      const yy = document.createElement('span'); yy.className = 'y'; yy.textContent = y;
+      const z = document.createElement('span'); z.className = 'z';
+      const b = document.createElement('b'); b.textContent = zh;
+      const i = document.createElement('i'); i.textContent = en;
+      z.append(b, i); pt.append(yy, z); tl.append(pt);
+    });
+    s.append(tl);
+  });
+
   // Fit the 1600 x 900 stage into the window
   const fit = () => { const k = Math.min(innerWidth / 1600, innerHeight / 900); stage.style.transform = `translate(-50%, -50%) scale(${k})`; };
   addEventListener('resize', fit); fit();

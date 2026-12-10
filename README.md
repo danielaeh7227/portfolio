@@ -16,6 +16,10 @@ If the browser blocks pop-ups, **N** shows the notes in a panel at the bottom of
 
 Link to any slide with its name or number: `deck.html#wcp`, `deck.html#y2011`, `deck.html#5`.
 
+## Design
+
+The look follows the printed portfolio: white pages, the cement cover with the embossed D/A, a fine dark-red career timeline with black dots, light Bodoni-style serif with widely spaced English, Chinese labels in black blocks, square images and hairline rules. About slides draw the career timeline along their foot from `data-era` (0 = 2004 to 6 = Present).
+
 ## Structure
 
 ```
@@ -34,6 +38,7 @@ portfolio/
 │   │   ├── deck.js         Slide navigation, scaling, notes link
 │   │   └── notes.js        Notes window
 │   └── img/
+│       ├── brand/          Cement backgrounds
 │       ├── work/           About images, named by year
 │       └── cases/
 │           ├── qq/         Case 1 images
