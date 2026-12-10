@@ -32,3 +32,15 @@
 .cases .card p { font: 300 21px/1.55 var(--sans); color: #d0d0d0; margin: 0; }
 .cases .card p b { font-weight: 600; color: #fff; }
 .cases .col.wide { width: 1640px; left: 140px; }
+
+/* Case tabs: pick Case 1 or Case 2; arrows then stay inside that case */
+.casetabs { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 12; display: flex; gap: 4px; padding: 4px;
+  background: rgba(17,17,17,.9); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); }
+.casetabs button { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border: 0; background: none; cursor: pointer;
+  color: #9a9a9a; font: 400 14px/1 var(--sans); }
+.casetabs button b { font: 400 15px/1 "Bodoni MT", "Bodoni Moda", serif; letter-spacing: .08em; color: #c8c8c8; }
+.casetabs button:hover { color: #e8e8e8; }
+.casetabs button[aria-selected="true"] { background: #f2f2f2; color: #111; }
+.casetabs button[aria-selected="true"] b { color: #111; }
+.casetabs button:focus-visible { outline: 2px solid #ff3b30; outline-offset: 2px; }
+@media (max-width: 640px) { .casetabs button { padding: 0 10px; font-size: 12px; } .casetabs button b { display: none; } }

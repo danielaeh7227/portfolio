@@ -4,6 +4,9 @@
   const stage = document.getElementById('stage');
   const pages = [...document.querySelectorAll('.ps')];
   const total = pages.length;
+  // Pages can be grouped (data-group, e.g. one case study each): moving stays inside the group
+  const grp = n => (pages[n] && pages[n].dataset.group) || '';
+  const range = n => { const g = grp(n); if (!g) return [0, total - 1]; let a = n, b = n; while (a > 0 && grp(a - 1) === g) a--; while (b < total - 1 && grp(b + 1) === g) b++; return [a, b]; };
   const budget = +document.body.dataset.total || 30;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let i = -1;
@@ -49,12 +52,13 @@
   // What the notes window needs to show
   const state = () => {
     const s = pages[i];
-    const left = pages.slice(i).reduce((a, x) => a + (+x.dataset.min || 0), 0);
+    const [ga, gb] = range(i);
+    const left = pages.slice(i, gb + 1).reduce((a, x) => a + (+x.dataset.min || 0), 0);
     return {
-      type: 'state', i, total, budget,
+      type: 'state', i: i - ga, total: gb - ga + 1, budget,
       title: s.dataset.title || '', min: +s.dataset.min || 0, left,
       notes: [...s.querySelectorAll('.notes p')].map(p => p.textContent.trim()),
-      next: pages[i + 1] ? pages[i + 1].dataset.title : ''
+      next: i < gb ? pages[i + 1].dataset.title : ''
     };
   };
 
@@ -107,10 +111,14 @@
     const enter = () => { enterRaf = requestAnimationFrame(() => { if (pages[i] === cur) cur.classList.add('on'); }); };
     // let the outgoing page start leaving before the new one arrives
     if (old && animate) enterT = setTimeout(enter, 220); else enter();
-    document.getElementById('count').textContent = `${i + 1} / ${total}`;
+    const [ra, rb] = range(i);
+    document.getElementById('count').textContent = `${i - ra + 1} / ${rb - ra + 1}`;
+    document.querySelectorAll('[data-jump]').forEach(t => t.setAttribute('aria-selected', String(grp(i) === t.dataset.jump)));
     if (push !== false) history.replaceState(null, '', '#' + (cur.dataset.id || i + 1));
     send();
   };
+
+  const step = d => { const [a, b] = range(i); go(Math.min(Math.max(i + d, a), b)); };
 
   // Parallax: components drift with the pointer, nearer ones more
   let tx = 0, ty = 0, raf = 0;
@@ -143,8 +151,8 @@
   const onMsg = d => {
     if (!d || typeof d !== 'object') return;
     if (d.cmd === 'hello') send();
-    if (d.cmd === 'next') go(i + 1);
-    if (d.cmd === 'prev') go(i - 1);
+    if (d.cmd === 'next') step(1);
+    if (d.cmd === 'prev') step(-1);
     if (d.cmd === 'go' && Number.isInteger(d.i)) go(d.i);
   };
   addEventListener('message', e => { if (e.source === win) onMsg(e.data); });
@@ -154,26 +162,31 @@
   addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); go(i + 1); }
-    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(i - 1); }
-    else if (k === 'Home') go(0);
-    else if (k === 'End') go(total - 1);
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); step(1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); step(-1); }
+    else if (k === 'Home') go(range(i)[0]);
+    else if (k === 'End') go(range(i)[1]);
     else if (k === 'n' || k === 'N') openNotes();
     else if (k === 'Escape') { if (ovl.classList.contains('on')) ovl.classList.remove('on'); else location.href = 'index.html'; }
   });
 
   // Buttons, swipe and wheel
-  document.getElementById('prev').addEventListener('click', () => go(i - 1));
-  document.getElementById('next').addEventListener('click', () => go(i + 1));
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  // Tabs that jump to a group (e.g. Case 1 / Case 2)
+  document.querySelectorAll('[data-jump]').forEach(t => t.addEventListener('click', () => {
+    const n = pages.findIndex((p, k) => grp(k) === t.dataset.jump);
+    if (n >= 0) go(n);
+  }));
   document.getElementById('notesBtn').addEventListener('click', openNotes);
   let x0 = null;
   addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; });
   let wheelLock = 0;
   addEventListener('wheel', e => {
     if (Math.abs(e.deltaY) < 30 || Date.now() < wheelLock) return;
     wheelLock = Date.now() + 700;
-    go(i + (e.deltaY > 0 ? 1 : -1));
+    step(e.deltaY > 0 ? 1 : -1);
   }, { passive: true });
 
   // Show controls while the mouse moves
