@@ -17,7 +17,7 @@ META = [
   "End of 2015 I moved into product experience at Tencent. I started on smart hardware: Qlippie and Qrobot.",
   "Then QQ: brand and UX for QQ VIP and Game Center, and a Chinese New Year game that reached over 120 million users.",
   "As Associate Design Director I built and led a team of 30+ designers, technical artists and front-end engineers across Shenzhen, Shanghai and Seoul, and led AR and AI products such as QQ Lenses and CM Show.",
-  "For the last five years I led product design and design operations for WeChat Pay in Hong Kong and Malaysia, for over a million monthly users."]),
+  "For the last five years I led product design and design operations for WeChat Pay in Hong Kong and Malaysia, for over 1.3 million monthly active users."]),
  ("agency", "Work experience · Agencies", 1.0, [
   "Before Tencent: branding and digital media in Kuala Lumpur, then Carat Interactive and Isobar, and senior art director at Arachnid, M&C Saatchi. Clients included Coca-Cola, MINI and OCBC, so I worked with banks early on.",
   "From 2011 to 2015 I was at Wunderman Shanghai, growing to associate creative director and creative technologist, leading digital work for Jaguar Land Rover China, Ford China and Citibank."]),

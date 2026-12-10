@@ -39,7 +39,7 @@
 .intro .layer.front a, .intro .ps.on .layer.back { pointer-events: auto; }
 .intro .col { position: absolute; left: 96px; top: 540px; width: 560px; transform: translateY(-50%); }
 .intro .col.right { left: 1000px; width: 780px; }
-.intro .col.wide { left: 140px; width: 1500px; }
+.intro .col.wide { left: 96px; width: 1500px; }
 .intro .label { font: 400 19px/1.5 var(--sans); letter-spacing: .02em; color: #a8a8a8; margin: 0 0 14px; }
 .intro .label b { color: #f4f4f4; font-weight: 600; margin-right: 14px; }
 .intro .yr { font: 400 19px/1.5 var(--sans); color: #8a8a8a; margin: 0 0 40px; }

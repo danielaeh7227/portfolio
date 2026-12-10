@@ -14,13 +14,13 @@
 /* Result numbers in a 2 x 2 grid */
 .cases .stats.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; margin: 0 0 36px; }
 .cases .stats.grid2 .stat span { max-width: none; }
-.cases .stat b { font-size: 52px; }
+.cases .stat b { font-size: 56px; }
 .cases h1 { font-size: 58px; }
 
 /* Results in a 3 x 2 grid (key outcomes) */
 .cases .stats.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 56px; margin: 8px 0 0; }
-.cases .stats.grid3 .stat b { font-size: 64px; }
-.cases .stats.grid3 .stat span { max-width: 360px; font-size: 20px; }
+.cases .stats.grid3 .stat b { font-size: 56px; }
+.cases .stats.grid3 .stat span { max-width: 360px; }
 
 /* Cards: four places AI was used, and keep / maintain / build */
 .cases .quad, .cases .tri { display: grid; gap: 20px; margin-top: 8px; }
@@ -31,7 +31,7 @@
 .cases .card h3 { font: 400 32px/1.2 "Bodoni MT", "Bodoni Moda", serif; color: #f6f6f6; margin: 0 0 14px; }
 .cases .card p { font: 300 21px/1.55 var(--sans); color: #d0d0d0; margin: 0; }
 .cases .card p b { font-weight: 600; color: #fff; }
-.cases .col.wide { width: 1640px; left: 140px; }
+.cases .col.wide { width: 1640px; left: 96px; }
 
 /* Case tabs: pick Case 1 or Case 2; arrows then stay inside that case */
 .casetabs { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 12; display: flex; gap: 4px; padding: 4px;
@@ -58,5 +58,24 @@
 .cases .stats.rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 8px 0 0; }
 .cases .stats.rows .stat { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: baseline; gap: 20px; }
 .cases .stats.rows .stat b { font-size: 56px; white-space: nowrap; }
-.cases .stats.rows .stat span { max-width: none; font-size: 19px; }
+.cases .stats.rows .stat span { max-width: none; }
 .cases .tile.fit.dark { background: #0d0d0d; }
+
+/* Band slides: text across the top, a wide picture band underneath (for wide screenshots) */
+.cases .ps.band .col { top: 64px; left: 96px; width: 1728px; transform: none; }
+.cases .ps.band h2 { margin-bottom: 26px; }
+.cases .ps.band .rule { margin-bottom: 24px; }
+.cases .ps.band ul { columns: 2; column-gap: 64px; }
+.cases .ps.band li { break-inside: avoid; margin-bottom: 10px; }
+.cases .ps.band .wall { left: 0; top: 430px; }
+.cases .ps.band .wall.g1 .tile.fit, .cases .ps.band .wall.ba .tile.fit { background: #fff; }
+.cases .wall.ba { grid-template-columns: minmax(0, 0.79fr) minmax(0, 1.3fr); }
+/* AI slide: cards on top, three pictures below */
+.cases .ps.band .quad { margin-top: 0; }
+.cases .ps.band .quad .card { padding: 18px 20px 20px; }
+.cases .ps.band .wall.g3h { top: 560px; grid-template-columns: 0.8fr 0.8fr 1.6fr; }
+/* One large picture and four smaller ones (Case 1, My role and the AI) */
+.cases .wall.g5 { grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.cases .wall.g5 .tile:first-child { grid-row: 1 / span 2; }
+/* One size for every result label */
+.cases .stat span, .cases .stats.rows .stat span, .cases .stats.grid3 .stat span { font-size: 19px; line-height: 1.45; }
