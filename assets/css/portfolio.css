@@ -1,0 +1,67 @@
+/* Portfolio: the Keynote pages, rebuilt as layered components.
+   Stage is the Keynote's 1920 x 1080 frame, scaled to fit the window. */
+html, body { height: 100%; }
+body.pf { margin: 0; overflow: hidden; background: #111; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; overflow: hidden; background: #fff;
+  --mx: 0; --my: 0; --dir: 1; }
+
+/* One page */
+.ps { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.ps.on, .ps.out { visibility: visible; }
+.ps.on { pointer-events: auto; z-index: 2; }
+.ps.out { z-index: 1; }
+.ps .notes { display: none; }
+
+/* Components: the outer box takes the parallax, the inner .in takes the in/out animation */
+.c, .bg { position: absolute; will-change: transform;
+  transform: translate3d(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px), 0);
+  transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.c { left: calc(var(--x) * 1px); top: calc(var(--y) * 1px); }
+.pic, .box, .rule { width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); }
+.pic img, .box i, .rule i { display: block; width: 100%; height: 100%; }
+.bg { inset: 0; --d: 0; overflow: hidden; }
+.bg img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Text, set like the Keynote: Helvetica with its tracking, line breaks kept */
+.txt { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; white-space: pre;
+  font-size: calc(var(--fs) * 1px); line-height: calc(var(--lh) * 1px); }
+/* Each line is a table so it shrinks to its text; portfolio.js then sets its spacing
+   so it is exactly as wide as the same line in the Keynote, whatever font the browser has. */
+.txt .l { display: table; letter-spacing: calc(var(--ls) * 1px); }
+.txt .l.b { font-weight: 700; }
+.txt a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Animate in: each component rises and fades in after the one before it */
+.in { opacity: 0; transform: translate3d(calc(var(--dir) * var(--d) * 90px), 28px, 0) scale(.985);
+  transition: opacity .7s ease, transform 1.1s cubic-bezier(.16,1,.3,1);
+  transition-delay: calc(var(--o, 0) * 60ms + 180ms); }
+.bg .in { transform: scale(1.06); transition: opacity .8s ease, transform 2.2s cubic-bezier(.16,1,.3,1); transition-delay: 0s; }
+.rule .in { transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.65,0,.35,1); transition-delay: calc(var(--o, 0) * 60ms + 300ms); opacity: 1; }
+.box .in { transform: scaleX(.6); transform-origin: left; }
+.ps.on .in { opacity: 1; transform: none; }
+
+/* Animate out: quicker, drifting the other way */
+.ps.out .in { opacity: 0; transform: translate3d(calc(var(--dir) * var(--d) * -70px), -18px, 0);
+  transition-duration: .45s, .6s; transition-timing-function: ease, cubic-bezier(.4,0,.6,1);
+  transition-delay: calc(var(--o, 0) * 18ms); }
+.ps.out .bg .in { opacity: 1; transform: none; transition: none; } /* stays put under the incoming page */
+.ps.out .rule .in { transform: scaleX(0); transform-origin: right; }
+
+/* Controls (same as before) */
+.ctrl { position: fixed; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 2px; background: rgba(17,17,17,.88); color: #fff; padding: 4px; font: 400 13px var(--serif); letter-spacing: .12em; opacity: 0; transition: opacity .3s; z-index: 10; }
+.ctrl.show, .ctrl:focus-within { opacity: 1; }
+.ctrl button, .ctrl a { min-width: 40px; height: 40px; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; display: inline-grid; place-items: center; text-decoration: none; padding: 0 10px; }
+.ctrl button:hover, .ctrl a:hover { background: rgba(255,255,255,.14); }
+.ctrl .count { padding: 0 8px; font-variant-numeric: tabular-nums; }
+.bar { position: fixed; left: 0; bottom: 0; height: 2px; background: var(--red); transition: width .3s; z-index: 10; }
+
+/* In-page notes, used when a pop-up window is blocked */
+.ovl { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(900px, calc(100vw - 32px)); max-height: 46vh; overflow: auto; background: rgba(17,17,17,.96); color: #f1f1f1; border: 1px solid rgba(255,255,255,.14); padding: 18px 22px; z-index: 20; display: none; font-family: var(--sans); }
+.ovl.on { display: block; }
+.ovl header { display: flex; justify-content: space-between; gap: 12px; font: 400 13px var(--serif); letter-spacing: .14em; color: #bbb; margin-bottom: 8px; }
+.ovl p { font-size: 17px; margin: 0 0 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c, .bg, .in { transition: none !important; transform: none !important; }
+  .ps.out { visibility: hidden; }
+}

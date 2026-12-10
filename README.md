@@ -1,48 +1,50 @@
 # Ang Eng Hoo, Daniel · Portfolio review
 
-A portfolio shopfront that works like a project review site: a home page with tabs of cards, each linking straight into a presentation deck, and a speaker notes window for presenting.
+A portfolio shopfront that works like a project review site: a home page with tabs of cards, each linking straight into the portfolio, and a speaker notes window for presenting.
 
-- **Home** (`index.html`): hero card with a career timeline, then tabs for About, Case studies and For UOB. Every link opens the deck at a specific slide.
-- **Deck** (`deck.html`): 24 slides at 16:9. About runs in order from 2004 to 2026, then three cases (QQ CM Show with Lenses & Effects, WeChat Pay HK with the Malaysia SVF exit, myBen), then the close.
-- **Speaker notes** (`notes.html`): press **N** in the deck to open it in its own window. It follows the slide you are on and shows the notes, suggested time, minutes left, the next slide and an elapsed timer. Its arrow keys and buttons move the deck too.
+- **Home** (`index.html`): hero card with a career timeline, then tabs for About, Case studies and For UOB. Links open the portfolio at a specific page.
+- **Portfolio** (`portfolio.html`): the 50 pages of `danielang_designportfolio_2026.key`, rebuilt for the web. Every picture, rule, box and text block sits where it does in the Keynote and animates in and out on its own, with parallax as the pointer moves. Motion switches off for people who ask their system for reduced motion.
+- **Speaker notes** (`notes.html`): press **N** in the portfolio to open it in its own window. It follows the page you are on and shows the notes, suggested time, minutes left, the next page and an elapsed timer. Its arrow keys and buttons move the portfolio too.
+- `deck.html` now forwards to the portfolio, so old links such as `deck.html#wcp` still land on the right page.
 
 ## Presenting
 
-1. Open `deck.html` (or click **Deck** on the home page).
-2. Press **N**. Drag the notes window to your laptop screen and put the deck on the shared screen.
-3. Move with **→ / Space** and **←**, from either window. **Home** and **End** jump to the first and last slide. **Esc** goes back to the home page.
+1. Open `portfolio.html` (or click **Portfolio** on the home page).
+2. Press **N**. Drag the notes window to your laptop screen and put the portfolio on the shared screen.
+3. Move with **→ / Space** and **←** (or the scroll wheel), from either window. **Home** and **End** jump to the first and last page. **Esc** goes back to the home page.
 
-If the browser blocks pop-ups, **N** shows the notes in a panel at the bottom of the deck instead. Allow pop-ups for the site to get the separate window.
+If the browser blocks pop-ups, **N** shows the notes in a panel at the bottom instead. Allow pop-ups for the site to get the separate window.
 
-Link to any slide with its name or number: `deck.html#wcp`, `deck.html#y2011`, `deck.html#5`.
+Link to any page with its name or number: `portfolio.html#wcp`, `portfolio.html#cmshow`, `portfolio.html#5`. The names are listed in `tools/meta.py`.
 
-## Design
+## How the portfolio is built
 
-The look follows the printed portfolio: white pages, the cement cover with the embossed D/A, a fine dark-red career timeline with black dots, light Bodoni-style serif with widely spaced English labels, square images and hairline rules. About slides draw the career timeline along their foot from `data-era` (0 = 2004 to 6 = Present).
+The Keynote was exported to PDF, then split into layers: a background per page, one transparent image per picture (`assets/img/pf/NN/`), and the text, rules and boxes with their positions (`tools/pages.json`). `tools/build_portfolio.py` turns that, plus the titles, timings and speaker notes in `tools/meta.py`, into `portfolio.html`.
+
+Text is real text, not pictures. The browser fits each line to the width it has in the Keynote, so line breaks match.
 
 ## Structure
 
 ```
 portfolio/
 ├── index.html              Home: hero, tabs, cards
-├── deck.html               All slides, each with its speaker notes
+├── portfolio.html          The Keynote pages (generated)
+├── deck.html               Forwards old deck links to the portfolio
 ├── notes.html              Speaker notes window
 ├── assets/
 │   ├── css/
 │   │   ├── base.css        Shared colours, type, buttons
 │   │   ├── home.css        Home page
-│   │   ├── deck.css        Slide layouts and deck controls
+│   │   ├── portfolio.css   Page layers, animation, parallax, controls
 │   │   └── notes.css       Speaker notes window
 │   ├── js/
 │   │   ├── home.js         Home tabs
-│   │   ├── deck.js         Slide navigation, scaling, notes link
+│   │   ├── portfolio.js    Navigation, transitions, parallax, notes link
 │   │   └── notes.js        Notes window
 │   └── img/
-│       ├── brand/          Cement backgrounds
-│       ├── work/           About images, named by year
-│       └── cases/
-│           ├── qq/         Case 1 images
-│           └── wechat-pay/ Case 2 images
+│       ├── brand/          Cement cover
+│       └── pf/01 … pf/50/  Keynote pages: bg.jpg and pictures i1, i2 …
+├── tools/                  Build script, page data, notes (not served)
 ├── src/worker.js           Cloudflare Worker: serves the site, optional sign-in
 ├── wrangler.jsonc          Cloudflare config
 ├── .assetsignore           Files Cloudflare should not serve
@@ -51,18 +53,15 @@ portfolio/
 
 ## Editing
 
-| To change | Edit |
+| To change | Edit, then run `python3 tools/build_portfolio.py` |
 | --- | --- |
-| A slide's text or image | Its `<section class="slide">` in `deck.html` |
-| Speaker notes | The `<div class="notes">` inside that slide |
-| Time per slide | `data-min` on the slide; the notes window adds these up for "min left" |
-| Slide order | Move the `<section>`; numbers update automatically |
-| A link name | `data-id` on the slide, then the matching `deck.html#...` links in `index.html` |
-| Home cards and tabs | `index.html` |
-| Colours and type | `assets/css/base.css` |
-| Slide layouts | `assets/css/deck.css` |
+| Speaker notes, page titles, minutes, link names | `tools/meta.py` |
+| Text on a page | that page in `tools/pages.json` (`text` → `lines`) |
+| Home cards and tabs | `index.html` (no build needed) |
+| Colours and type | `assets/css/base.css` (no build needed) |
+| Animation and parallax | `assets/css/portfolio.css` (no build needed) |
 
-Slide colour themes: add `dark`, `qq`, `wcp` or `myben` to a slide's class. No class gives a white slide.
+In `portfolio.html` each component carries its own settings: `--d` is its parallax depth (bigger moves more) and `--o` is its place in the animation order.
 
 ## Run locally
 
@@ -93,6 +92,5 @@ npx wrangler secret put SITE_PASSWORD
 
 ## Notes
 
-- Images come from the detailed design portfolio (2026).
+- Pages and images come from `danielang_designportfolio_2026.key`.
 - myBen is early-stage client work: no client data or screens are shown. Check with Studio20 before naming the client.
-- Text in `[square brackets]` in the speaker notes is a detail still to confirm.

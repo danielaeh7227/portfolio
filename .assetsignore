@@ -8,3 +8,4 @@ package-lock.json
 wrangler.jsonc
 .gitignore
 .dev.vars
+tools

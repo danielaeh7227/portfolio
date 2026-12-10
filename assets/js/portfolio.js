@@ -1,0 +1,170 @@
+// Portfolio: page navigation, in/out animation, parallax and the speaker notes window.
+// Keys: → / Space / PageDown next · ← / PageUp previous · Home / End · N notes · Esc home
+{
+  const stage = document.getElementById('stage');
+  const pages = [...document.querySelectorAll('.ps')];
+  const total = pages.length;
+  const budget = +document.body.dataset.total || 30;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let i = -1;
+
+  // Fit the 1920 x 1080 Keynote frame into the window
+  const fit = () => {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+  };
+  addEventListener('resize', fit); fit();
+
+  // Match each text line to its width in the Keynote. Justified lines get word spacing,
+  // other lines letter spacing, so the layout holds with Helvetica, Arial or anything else.
+  const fitText = () => {
+    document.querySelectorAll('.txt .l').forEach(l => {
+      const target = +l.dataset.w;
+      if (!target) return;
+      const just = l.classList.contains('j');
+      l.style.letterSpacing = just ? `calc(var(--ls) * 1px)` : '0px';
+      l.style.wordSpacing = '0px';
+      const w = l.offsetWidth;
+      const t = l.textContent;
+      if (just) {
+        const gaps = (t.match(/ /g) || []).length;
+        if (gaps) l.style.wordSpacing = `${(target - w) / gaps}px`;
+      } else if (t.length > 1) {
+        l.style.letterSpacing = `${Math.max(-1, (target - w) / t.length)}px`;
+      }
+    });
+  };
+  fitText();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
+
+  // Find a page from the hash: #5 or #wcp
+  const fromHash = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return 0;
+    if (/^\d+$/.test(h)) return Math.min(Math.max(+h - 1, 0), total - 1);
+    const n = pages.findIndex(s => s.dataset.id === h);
+    return n < 0 ? 0 : n;
+  };
+
+  // What the notes window needs to show
+  const state = () => {
+    const s = pages[i];
+    const left = pages.slice(i).reduce((a, x) => a + (+x.dataset.min || 0), 0);
+    return {
+      type: 'state', i, total, budget,
+      title: s.dataset.title || '', min: +s.dataset.min || 0, left,
+      notes: [...s.querySelectorAll('.notes p')].map(p => p.textContent.trim()),
+      next: pages[i + 1] ? pages[i + 1].dataset.title : ''
+    };
+  };
+
+  // Notes window link: direct window reference, plus a channel so a reloaded page reconnects
+  let win = null;
+  let chan = null;
+  try { chan = new BroadcastChannel('da-deck'); } catch (e) { chan = null; }
+  const send = () => {
+    const msg = state();
+    try { if (win && !win.closed) win.postMessage(msg, '*'); } catch (e) {}
+    try { chan && chan.postMessage(msg); } catch (e) {}
+    renderOverlay(msg);
+  };
+
+  // Page change: the old page animates out while the new one animates in
+  const outT = new WeakMap();
+  const go = (n, push) => {
+    n = Math.min(Math.max(n, 0), total - 1);
+    if (n === i) return;
+    const old = pages[i];
+    stage.style.setProperty('--dir', n > i ? 1 : -1);
+    if (old) {
+      old.classList.remove('on');
+      if (!still.matches) {
+        old.classList.add('out');
+        clearTimeout(outT.get(old));
+        outT.set(old, setTimeout(() => old.classList.remove('out'), 1300));
+      }
+    }
+    i = n;
+    const cur = pages[i];
+    cur.classList.remove('out');
+    // let the outgoing page start leaving before the new one arrives
+    const enter = () => requestAnimationFrame(() => cur.classList.add('on'));
+    if (old && !still.matches) setTimeout(enter, 220); else enter();
+    document.getElementById('count').textContent = `${i + 1} / ${total}`;
+    document.getElementById('bar').style.width = `${((i + 1) / total) * 100}%`;
+    if (push !== false) history.replaceState(null, '', '#' + (cur.dataset.id || i + 1));
+    send();
+  };
+
+  // Parallax: components drift with the pointer, nearer ones more
+  let tx = 0, ty = 0, raf = 0;
+  const apply = () => { raf = 0; stage.style.setProperty('--mx', tx.toFixed(1)); stage.style.setProperty('--my', ty.toFixed(1)); };
+  addEventListener('pointermove', e => {
+    if (still.matches || e.pointerType === 'touch') return;
+    tx = (e.clientX / innerWidth - 0.5) * -28;
+    ty = (e.clientY / innerHeight - 0.5) * -20;
+    if (!raf) raf = requestAnimationFrame(apply);
+  });
+  document.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(apply); });
+
+  // In-page notes, used when a pop-up window is blocked
+  const ovl = document.getElementById('ovl');
+  function renderOverlay(m) {
+    document.getElementById('oT').textContent = `${m.i + 1}. ${m.title} · about ${m.min} min`;
+    document.getElementById('oL').textContent = `${Math.round(m.left * 10) / 10} min left`;
+    const box = document.getElementById('oN');
+    box.replaceChildren(...(m.notes.length ? m.notes : ['No notes for this page.']).map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+  }
+
+  const openNotes = () => {
+    if (win && !win.closed) { win.focus(); return; }
+    try { win = window.open('notes.html', 'da-notes', 'popup,width=760,height=640'); } catch (e) { win = null; }
+    if (!win) { ovl.classList.toggle('on'); return; }
+    ovl.classList.remove('on');
+  };
+
+  // Messages from the notes window
+  const onMsg = d => {
+    if (!d || typeof d !== 'object') return;
+    if (d.cmd === 'hello') send();
+    if (d.cmd === 'next') go(i + 1);
+    if (d.cmd === 'prev') go(i - 1);
+    if (d.cmd === 'go' && Number.isInteger(d.i)) go(d.i);
+  };
+  addEventListener('message', e => { if (e.source === win) onMsg(e.data); });
+  if (chan) chan.onmessage = e => onMsg(e.data);
+
+  // Keys
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(total - 1);
+    else if (k === 'n' || k === 'N') openNotes();
+    else if (k === 'Escape') { if (ovl.classList.contains('on')) ovl.classList.remove('on'); else location.href = 'index.html'; }
+  });
+
+  // Buttons, swipe and wheel
+  document.getElementById('prev').addEventListener('click', () => go(i - 1));
+  document.getElementById('next').addEventListener('click', () => go(i + 1));
+  document.getElementById('notesBtn').addEventListener('click', openNotes);
+  let x0 = null;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  let wheelLock = 0;
+  addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) < 30 || Date.now() < wheelLock) return;
+    wheelLock = Date.now() + 700;
+    go(i + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: true });
+
+  // Show controls while the mouse moves
+  const ctrl = document.getElementById('ctrl');
+  let hideT = 0;
+  addEventListener('mousemove', () => { ctrl.classList.add('show'); clearTimeout(hideT); hideT = setTimeout(() => ctrl.classList.remove('show'), 2500); });
+
+  addEventListener('hashchange', () => go(fromHash(), false));
+  go(fromHash(), false);
+}

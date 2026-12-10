@@ -1,4 +1,4 @@
-// Speaker notes window. Follows the deck, and can move it with the arrow keys or buttons.
+// Speaker notes window. Follows the portfolio, and can move it with the arrow keys or buttons.
 {
   const $ = id => document.getElementById(id);
   let chan = null;
@@ -18,8 +18,8 @@
     $('title').textContent = m.title;
     $('min').textContent = `about ${fmt(m.min)} min`;
     $('left').textContent = `${fmt(m.left)} min left`;
-    $('next').textContent = m.next || 'End of deck';
-    $('notes').replaceChildren(...(m.notes.length ? m.notes : ['No notes for this slide.']).map(t => {
+    $('next').textContent = m.next || 'End of portfolio';
+    $('notes').replaceChildren(...(m.notes.length ? m.notes : ['No notes for this page.']).map(t => {
       const p = document.createElement('p'); p.textContent = t; return p;
     }));
     document.title = `${m.i + 1}. ${m.title} · Speaker notes`;
