@@ -1,4 +1,4 @@
-# Daniel Ang · Portfolio review
+# Ang Eng Hoo, Daniel · Portfolio review
 
 A portfolio shopfront that works like a project review site: a home page with tabs of cards, each linking straight into a presentation deck, and a speaker notes window for presenting.
 

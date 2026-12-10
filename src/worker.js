@@ -16,7 +16,7 @@ async function token(env) {
 
 function signInPage(error = '') {
   return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in · Daniel Ang</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in · Ang Eng Hoo, Daniel</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#141414;font:16px/1.5 Inter,system-ui,sans-serif}
 form{width:min(360px,calc(100vw - 32px));border:1px solid #e6e6e6;border-radius:12px;padding:28px}
@@ -26,7 +26,7 @@ input{width:100%;box-sizing:border-box;font:16px Inter,sans-serif;padding:10px 1
 button{margin-top:18px;width:100%;min-height:44px;border:0;border-radius:999px;background:#141414;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
 .err{color:#d62a2a;margin-top:12px}
 </style></head><body><form method="post" action="/signin">
-<h1>Sign in</h1><p>Portfolio review · Daniel Ang</p>
+<h1>Sign in</h1><p>Portfolio review · Ang Eng Hoo, Daniel</p>
 <label for="u">Username</label><input id="u" name="username" autocomplete="username" required>
 <label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required>
 <button type="submit">Sign in</button>${error ? `<p class="err">${error}</p>` : ''}
