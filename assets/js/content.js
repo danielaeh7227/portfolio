@@ -4,36 +4,36 @@
 window.PORTFOLIO = {
   // Flashback rail. Entries with an image also appear as pins on the hero timeline.
   flashback: [
-    { year: '2004–2010', title: 'Branding & digital media', text: 'Campaigns and web for brands in Kuala Lumpur, including RHB Simplified Internet Banking (2009).', img: '/assets/img/work/2004-branding-digital.jpg' },
-    { year: '2011–2015', title: 'Wunderman Shanghai', text: 'Jaguar Land Rover China, Ford and Citibank. Land Rover Virtual Driving Experience, multi-award winning.', img: '/assets/img/work/2011-wunderman-land-rover.jpg' },
-    { year: '2015–2017', title: 'Tencent smart hardware', text: 'Qlippie wearable camera and Qrobot speaker: brand, UI and the full product experience.', img: '/assets/img/work/2015-tencent-qlippie.jpg' },
-    { year: '2017–2018', title: 'QQ SVIP', text: "Brand and UX for QQ's premium membership, including its 18th anniversary.", img: '/assets/img/work/2017-qq-svip.jpg' },
-    { year: '2018–2019', title: 'QQ Chinese New Year', text: 'A Web3D game that reached 120M+ users, with 26x peak engagement.', img: '/assets/img/work/2018-qq-chinese-new-year.jpg' },
-    { year: '2019–2020', title: 'QQ CM Show', text: '3D avatar social space, about 20M monthly users at peak.', img: '/assets/img/cases/qq/cm-show-overview.jpg' },
-    { year: '2020–2021', title: 'QQ Lenses & Effects', text: 'AR, computer vision and generative AI in the QQ camera.', img: '/assets/img/cases/qq/lenses-effects-1.jpg' },
-    { year: '2021–2026', title: 'WeChat Pay HK & Malaysia', text: 'Payments, rebrand, design system and the Malaysia SVF exit.', img: '/assets/img/cases/wechat-pay/app-screens.jpg' },
+    { year: '2004–2010', title: 'Branding & digital media', text: 'Campaigns and web for brands in Kuala Lumpur, including RHB Simplified Internet Banking (2009).', img: 'assets/img/work/2004-branding-digital.jpg' },
+    { year: '2011–2015', title: 'Wunderman Shanghai', text: 'Jaguar Land Rover China, Ford and Citibank. Land Rover Virtual Driving Experience, multi-award winning.', img: 'assets/img/work/2011-wunderman-land-rover.jpg' },
+    { year: '2015–2017', title: 'Tencent smart hardware', text: 'Qlippie wearable camera and Qrobot speaker: brand, UI and the full product experience.', img: 'assets/img/work/2015-tencent-qlippie.jpg' },
+    { year: '2017–2018', title: 'QQ SVIP', text: "Brand and UX for QQ's premium membership, including its 18th anniversary.", img: 'assets/img/work/2017-qq-svip.jpg' },
+    { year: '2018–2019', title: 'QQ Chinese New Year', text: 'A Web3D game that reached 120M+ users, with 26x peak engagement.', img: 'assets/img/work/2018-qq-chinese-new-year.jpg' },
+    { year: '2019–2020', title: 'QQ CM Show', text: '3D avatar social space, about 20M monthly users at peak.', img: 'assets/img/cases/qq/cm-show-overview.jpg' },
+    { year: '2020–2021', title: 'QQ Lenses & Effects', text: 'AR, computer vision and generative AI in the QQ camera.', img: 'assets/img/cases/qq/lenses-effects-1.jpg' },
+    { year: '2021–2026', title: 'WeChat Pay HK & Malaysia', text: 'Payments, rebrand, design system and the Malaysia SVF exit.', img: 'assets/img/cases/wechat-pay/app-screens.jpg' },
     { year: '2026', title: 'Studio20 · myBen', text: 'Chief Product Officer. An AI benefits platform where Ben flags and people decide.', img: '' }
   ],
 
   // Case study galleries, keyed by the data-set attribute on each .gal element.
   galleries: {
     qq: [
-      { img: '/assets/img/cases/qq/cm-show-overview.jpg', caption: 'CM Show: build a character, dress it, decorate a room' },
-      { img: '/assets/img/cases/qq/cm-show-characters-rooms.jpg', caption: 'CM Show characters and rooms' },
-      { img: '/assets/img/cases/qq/cm-show-character-detail.jpg', caption: 'CM Show 3D character detail' },
-      { img: '/assets/img/cases/qq/cm-show-art-pipeline.jpg', caption: 'The CM Show art pipeline, with seven technical-art roles' },
-      { img: '/assets/img/cases/qq/lenses-effects-1.jpg', caption: "QQ Lenses & Effects, including a Children's Day effect" },
-      { img: '/assets/img/cases/qq/lenses-effects-2.jpg', caption: 'Face and expression-driven effects' }
+      { img: 'assets/img/cases/qq/cm-show-overview.jpg', caption: 'CM Show: build a character, dress it, decorate a room' },
+      { img: 'assets/img/cases/qq/cm-show-characters-rooms.jpg', caption: 'CM Show characters and rooms' },
+      { img: 'assets/img/cases/qq/cm-show-character-detail.jpg', caption: 'CM Show 3D character detail' },
+      { img: 'assets/img/cases/qq/cm-show-art-pipeline.jpg', caption: 'The CM Show art pipeline, with seven technical-art roles' },
+      { img: 'assets/img/cases/qq/lenses-effects-1.jpg', caption: "QQ Lenses & Effects, including a Children's Day effect" },
+      { img: 'assets/img/cases/qq/lenses-effects-2.jpg', caption: 'Face and expression-driven effects' }
     ],
     wcp: [
-      { img: '/assets/img/cases/wechat-pay/brand-revamp.jpg', caption: 'Brand revamp: before and after' },
-      { img: '/assets/img/cases/wechat-pay/brand-out-of-home.jpg', caption: 'One brand across MTR, malls and outdoor' },
-      { img: '/assets/img/cases/wechat-pay/design-system.jpg', caption: 'Design system: basic, promotional, collaboration, cross-border and animated' },
-      { img: '/assets/img/cases/wechat-pay/before-after.jpg', caption: 'Before and after: campaign pages built from the system' },
-      { img: '/assets/img/cases/wechat-pay/mascot-library.jpg', caption: 'Mascot library for campaigns' },
-      { img: '/assets/img/cases/wechat-pay/genai-workflow.jpg', caption: 'Stable Diffusion, auto colour fill and styles in the workflow' },
-      { img: '/assets/img/cases/wechat-pay/mtr-site-recce.jpg', caption: 'Site recce at MTR Lok Ma Chau for cross-boundary use cases' },
-      { img: '/assets/img/cases/wechat-pay/street-bus.jpg', caption: 'Brand on the street' }
+      { img: 'assets/img/cases/wechat-pay/brand-revamp.jpg', caption: 'Brand revamp: before and after' },
+      { img: 'assets/img/cases/wechat-pay/brand-out-of-home.jpg', caption: 'One brand across MTR, malls and outdoor' },
+      { img: 'assets/img/cases/wechat-pay/design-system.jpg', caption: 'Design system: basic, promotional, collaboration, cross-border and animated' },
+      { img: 'assets/img/cases/wechat-pay/before-after.jpg', caption: 'Before and after: campaign pages built from the system' },
+      { img: 'assets/img/cases/wechat-pay/mascot-library.jpg', caption: 'Mascot library for campaigns' },
+      { img: 'assets/img/cases/wechat-pay/genai-workflow.jpg', caption: 'Stable Diffusion, auto colour fill and styles in the workflow' },
+      { img: 'assets/img/cases/wechat-pay/mtr-site-recce.jpg', caption: 'Site recce at MTR Lok Ma Chau for cross-boundary use cases' },
+      { img: 'assets/img/cases/wechat-pay/street-bus.jpg', caption: 'Brand on the street' }
     ]
   },
 
