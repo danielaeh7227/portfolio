@@ -29,7 +29,7 @@
     type: 'state', home: true, i: 0, total: 1, budget: 45, min: 0.5, left: 0.5,
     title: 'Home',
     notes: [
-      'Thank you, Annie and Karthik, for making the time today. Let me give you a short overview of my background.',
+      'Hi Annie, hi Karthik, thanks for having me. I’ve put together a short walkthrough: a quick intro, then two case studies.',
       'Plan: Intro (about 2 minutes), then the case studies: pick Case 1 or Case 2 with the tabs at the top. Close with keep, maintain, build for UOB TMRW (press N for the Q&A notes).',
       'Press → to start the Intro. Press N any time for the Q&A notes, and P to come back to these speaker notes.'
     ],
