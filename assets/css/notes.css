@@ -38,3 +38,13 @@ body.presenter { background: #111214; color: #f1f1f1; display: grid; grid-templa
 .pts li::marker { color: currentColor; opacity: .45; }
 .qa .pts.qa-a li { font-size: clamp(17px, 2.2vw, 20px); margin-bottom: 6px; }
 .qa .pts.qa-tip li { font-size: 15px; opacity: .7; }
+
+/* Read-out lines vs cues for the presenter */
+.pts li.cue { list-style: none; position: relative; color: #e8b45a; font-style: italic; font-size: clamp(16px, 2vw, 19px); }
+.pts li.cue::before { content: '▸'; position: absolute; left: -1.05em; font-style: normal; }
+.qa .pts.qa-a li.cue { font-size: clamp(15px, 1.9vw, 17px); }
+.legend { margin-left: auto; display: flex; gap: 16px; align-items: center; font-size: 13px; color: #a9a9ad; }
+.legend .say::before { content: '•'; margin-right: 6px; color: #f1f1f1; }
+.legend .cue { color: #e8b45a; font-style: italic; }
+.legend .cue::before { content: '▸'; margin-right: 6px; font-style: normal; }
+@media (max-width: 640px) { .legend .keys { display: none; } }

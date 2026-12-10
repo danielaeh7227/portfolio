@@ -78,10 +78,12 @@ window.DA_QA = [
 // Draw the Q&A into a container (used by the notes window and the in-page fallback panel)
 // Point form: each note or answer is split into one bullet per sentence.
 window.DA_split = t => String(t).split(/(?<=[.!?])\s+(?=[A-Z0-9\[“"(£$€+−-])|\s+·\s+|;\s+(?![^\[]*\])/).map(x => x.trim()).filter(Boolean);
+// Cues are instructions to you, not lines to read out: gaps, stage directions and reminders.
+window.DA_cue = t => /^\[|^(This is (the|my) (case|direct-AI)|Pages to show|Portfolio pages|Open with|They are detailed|If they (push|ask)|Link to UOB:|Six numbers to land|Then ask|Skip through|Plan:|Press |Keep the UOB|The headhunter|Use it|Use the opening|Don['’]t|Say |Show |Pause|About \d|Ask |Save the|Stay positive|Answer each)/i.test(t);
 window.DA_points = (texts, cls) => {
   const ul = document.createElement('ul'); ul.className = 'pts' + (cls ? ' ' + cls : '');
   [].concat(texts).forEach(t => window.DA_split(t).forEach(x => {
-    const li = document.createElement('li'); li.textContent = x.replace(/\.$/, ''); ul.append(li);
+    const li = document.createElement('li'); li.textContent = x.replace(/\.$/, ''); if (window.DA_cue(x)) li.className = 'cue'; ul.append(li);
   }));
   return ul;
 };

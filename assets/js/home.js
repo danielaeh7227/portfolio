@@ -30,10 +30,10 @@
     title: 'Home',
     notes: [
       'Thank you, Annie and Karthik, for making the time today. Let me give you a short overview of my background.',
-      'Plan: Intro (about 2 minutes), then the case studies: pick Case 1 or Case 2 with the tabs at the top. Keep the UOB slide, keep · maintain · build, for the end.',
-      'Press N any time for the Q&A notes, and P to come back to these speaker notes.'
+      'Plan: Intro (about 2 minutes), then the case studies: pick Case 1 or Case 2 with the tabs at the top. Keep the UOB slide (keep, maintain, build) for the end.',
+      'Press → to start the Intro. Press N any time for the Q&A notes, and P to come back to these speaker notes.'
     ],
-    next: 'Intro'
+    next: 'Intro (press →)'
   };
   let win = null, chan = null;
   try { chan = new BroadcastChannel('da-deck'); } catch (e) { chan = null; }
@@ -41,8 +41,13 @@
     try { if (win && !win.closed) win.postMessage(HOME, '*'); } catch (e) {}
     try { chan && chan.postMessage(HOME); } catch (e) {}
   };
-  const onMsg = d => { if (d && d.cmd === 'hello') send(); };
-  addEventListener('message', e => { if (e.source === win) onMsg(e.data); });
+  // Right arrow in the notes window starts the Intro slides; the notes follow
+  const onMsg = d => { if (!d) return; if (d.cmd === 'hello') send(); if (d.cmd === 'next') location.href = 'intro.html'; };
+  addEventListener('message', e => {
+    // The notes window, including one opened from another page of the site before this one loaded
+    if (e.source !== win && !(e.origin === location.origin && e.data && e.data.from === 'notes')) return;
+    win = e.source; onMsg(e.data);
+  });
   if (chan) chan.onmessage = e => onMsg(e.data);
 
   // In-page panel, used when the browser blocks the pop-up window

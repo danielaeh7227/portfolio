@@ -7,6 +7,7 @@
 
   // Talk to the deck that opened this window; if it was reloaded or closed, use the channel instead
   const tell = cmd => {
+    cmd = Object.assign({ from: 'notes' }, cmd);
     let sent = false;
     try { if (window.opener && !window.opener.closed) { window.opener.postMessage(cmd, '*'); sent = true; } } catch (e) {}
     if (!sent) { try { chan && chan.postMessage(cmd); } catch (e) {} }

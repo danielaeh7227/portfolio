@@ -66,3 +66,5 @@
 .ovl .pts li { font-size: 16px; line-height: 1.45; margin: 0 0 6px; }
 .ovl .pts li::marker { opacity: .5; }
 .ovl .pts.qa-tip li { font-size: 14px; opacity: .7; }
+.ovl .pts li.cue { list-style: none; position: relative; color: #e8b45a; font-style: italic; font-size: 14px; }
+.ovl .pts li.cue::before { content: '▸'; position: absolute; left: -1em; font-style: normal; }

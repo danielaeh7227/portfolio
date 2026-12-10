@@ -118,7 +118,13 @@
     send();
   };
 
-  const step = d => { const [a, b] = range(i); go(Math.min(Math.max(i + d, a), b)); };
+  // Steps run straight through both cases. From the notes window, stepping past either end
+  // of the deck opens the page before or after it (data-prev / data-next on <body>).
+  const step = (d, fromNotes) => {
+    const n = i + d, to = n < 0 ? document.body.dataset.prev : n > total - 1 ? document.body.dataset.next : null;
+    if (n >= 0 && n <= total - 1) go(n);
+    else if (fromNotes && to) location.href = to;
+  };
 
   // Parallax: components drift with the pointer, nearer ones more
   let tx = 0, ty = 0, raf = 0;
@@ -168,11 +174,15 @@
   const onMsg = d => {
     if (!d || typeof d !== 'object') return;
     if (d.cmd === 'hello') send();
-    if (d.cmd === 'next') step(1);
-    if (d.cmd === 'prev') step(-1);
+    if (d.cmd === 'next') step(1, true);
+    if (d.cmd === 'prev') step(-1, true);
     if (d.cmd === 'go' && Number.isInteger(d.i)) go(d.i);
   };
-  addEventListener('message', e => { if (e.source === win) onMsg(e.data); });
+  addEventListener('message', e => {
+    // The notes window, including one opened from another page of the site before this one loaded
+    if (e.source !== win && !(e.origin === location.origin && e.data && e.data.from === 'notes')) return;
+    win = e.source; onMsg(e.data);
+  });
   if (chan) chan.onmessage = e => onMsg(e.data);
 
   // Keys
