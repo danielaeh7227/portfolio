@@ -3,7 +3,9 @@
    Positions are in the 1920 x 1080 frame. */
 .intro.night { background: #000; }
 .intro.night .stage { background: #0d0d0d; color: #ececec; }
+/* Titles and big numbers keep the Keynote's Bodoni; all reading text is Inter, as on the home page */
 .intro .layer.front, .intro .wall { font-family: "Bodoni MT", "Bodoni Moda", "Bodoni 72", Didot, serif; }
+.intro .sig { font-family: var(--sans); }
 
 /* Back layer: cement panel (first slides) */
 .intro .cem { position: absolute; left: 0; top: 0; width: 900px; height: 1080px; object-fit: cover; object-position: left center; display: block;
@@ -14,41 +16,46 @@
 .intro .wall.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 2fr 1fr; }
 .intro .wall.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
 .intro .wall.c3.r2 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
-.intro .wall.c4 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+.intro .wall.c4 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); grid-auto-flow: dense; }
+.intro .tile.x2 { grid-column: span 2; grid-row: span 2; }
+.intro .wall.myben { grid-template-columns: minmax(0, 1fr) 356px; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.intro .wall.myben .phone { grid-column: 2; grid-row: 1 / span 2; }
+.intro .wall.myben .phone img { object-position: 0 0; }
+.intro figure.tile { margin: 0; }
 .intro .tile { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; background: #161616; min-height: 0; }
 .intro .tile.f { grid-column: 1 / -1; }
 .intro .tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.16,1,.3,1), filter .5s; filter: brightness(.92); }
 .intro .tile:hover img, .intro .tile:focus-visible img { transform: scale(1.04); filter: brightness(1); }
 .intro .tile:focus-visible { outline: 2px solid #ff3b30; outline-offset: -2px; }
 .intro .tile span { position: absolute; left: 0; bottom: 0; padding: 8px 12px 9px; background: rgba(10,10,10,.78);
-  font-size: 14px; line-height: 1.35; letter-spacing: .05em; color: #f2f2f2; max-width: 100%; }
-.intro .tile span i { font-style: normal; color: #a3a3a3; letter-spacing: .1em; margin-left: 10px; }
+  font: 400 16px/1.35 var(--sans); color: #f2f2f2; max-width: 100%; }
+.intro .tile span i { font-style: normal; color: #a3a3a3; margin-left: 10px; }
 
 /* Front layer: the text column on the left */
 .intro .layer.front { pointer-events: none; }
 .intro .layer.front a, .intro .ps.on .layer.back { pointer-events: auto; }
-.intro .col { position: absolute; left: 100px; top: 540px; width: 540px; transform: translateY(-50%); }
+.intro .col { position: absolute; left: 96px; top: 540px; width: 560px; transform: translateY(-50%); }
 .intro .col.right { left: 1000px; width: 780px; }
 .intro .col.wide { left: 140px; width: 1500px; }
-.intro .label { font-size: 16px; letter-spacing: .12em; color: #9c9c9c; margin: 0 0 22px; }
-.intro .label b { color: #f4f4f4; font-weight: 700; margin-right: 18px; }
-.intro .yr { font-size: 16px; letter-spacing: .12em; color: #6f6f6f; margin: 0 0 48px; }
+.intro .label { font: 400 19px/1.5 var(--sans); letter-spacing: .02em; color: #a8a8a8; margin: 0 0 14px; }
+.intro .label b { color: #f4f4f4; font-weight: 600; margin-right: 14px; }
+.intro .yr { font: 400 19px/1.5 var(--sans); color: #8a8a8a; margin: 0 0 40px; }
 .intro .rule { display: block; width: 30px; height: 2px; background: #ff3b30; margin: 0 0 34px; }
 .intro h1, .intro h2 { font-weight: 400; margin: 0 0 36px; letter-spacing: .02em; line-height: 1.18; color: #f6f6f6; }
 .intro h1 { font-size: 64px; }
-.intro h2 { font-size: 42px; }
+.intro h2 { font-size: 46px; }
 .intro h2.big { font-size: 60px; }
-.intro .lede { font-size: 22px; line-height: 1.6; letter-spacing: .06em; margin: 0 0 34px; color: #cfcfcf; }
+.intro .lede { font: 300 28px/1.6 var(--sans); margin: 0 0 34px; color: #d6d6d6; }
 .intro ul { list-style: none; margin: 0; padding: 0; }
-.intro li { font-size: 19px; line-height: 1.7; letter-spacing: .05em; padding-left: 26px; position: relative; margin: 0 0 10px; color: #dedede; }
+.intro li { font: 300 24px/1.55 var(--sans); padding-left: 28px; position: relative; margin: 0 0 14px; color: #e2e2e2; }
 .intro li::before { content: "_"; position: absolute; left: 0; color: #ff3b30; }
-.intro .more { margin: 38px 0 0; font-size: 15px; letter-spacing: .14em; color: #8a8a8a; }
+.intro .more { margin: 36px 0 0; font: 400 18px/1.5 var(--sans); color: #9a9a9a; }
 .intro .more::after { content: "  →"; color: #ff3b30; }
 
 /* Numbers */
 .intro .stats { display: flex; gap: 48px; margin: 0 0 42px; }
 .intro .stat b { display: block; font-size: 56px; font-weight: 400; letter-spacing: .02em; line-height: 1; margin-bottom: 14px; color: #fff; }
-.intro .stat span { display: block; font-size: 15px; letter-spacing: .1em; color: #9c9c9c; line-height: 1.5; max-width: 220px; }
+.intro .stat span { display: block; font: 300 19px/1.45 var(--sans); color: #b4b4b4; max-width: 240px; }
 
 /* Signature line and monogram on the last slide */
 .intro .sig { position: absolute; left: 1060px; bottom: 120px; display: flex; align-items: center; gap: 24px; font-size: 18px; letter-spacing: .2em; color: #e6e6e6; }
