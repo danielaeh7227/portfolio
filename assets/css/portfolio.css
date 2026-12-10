@@ -22,13 +22,15 @@ body.pf { margin: 0; overflow: hidden; background: #111; }
 .bg { inset: 0; --d: 0; overflow: hidden; }
 .bg img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Text, set like the Keynote: Helvetica with its tracking, line breaks kept */
-.txt { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; white-space: pre;
+/* Text, set like the Keynote: Bodoni MT with its tracking, line breaks kept.
+   Bodoni Moda (loaded from Google Fonts) stands in where Bodoni MT isn't installed. */
+.txt { font-family: "Bodoni MT", "Bodoni Moda", "Bodoni 72", Didot, serif; font-weight: 400; white-space: pre;
+  font-optical-sizing: auto;
   font-size: calc(var(--fs) * 1px); line-height: calc(var(--lh) * 1px); }
 /* Each line is a table so it shrinks to its text; portfolio.js then sets its spacing
    so it is exactly as wide as the same line in the Keynote, whatever font the browser has. */
 .txt .l { display: table; letter-spacing: calc(var(--ls) * 1px); }
-.txt .l.b { font-weight: 700; }
+.txt b { font-weight: 700; }
 .txt a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 /* Animate in: each component rises and fades in after the one before it */

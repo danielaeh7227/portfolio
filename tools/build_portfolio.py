@@ -64,11 +64,12 @@ for page, (pid, title, mins, notes) in zip(pages, META):
         top = b['y'] - (lh - s) / 2
         n = len(b['lines'])
         lines = []
-        for j, (t, bold, ls, wl) in enumerate(zip(b['lines'], b['bold'], b['lsl'], b['wl'])):
+        for j, (segs, ls, wl) in enumerate(zip(b['lines'], b['lsl'], b['wl'])):
             just = n > 2 and j < n - 1 and wl > 0.9 * b['w']
-            cls = 'l' + (' j' if just else '') + (' b' if bold else '')
-            st = f'--ls:{num(ls)};--lw:{num(wl)}'
-            lines.append(f'<span class="{cls}" style="{st}" data-w="{num(wl)}">{text_html(t, pid == 'profile')}</span>')
+            cls = 'l' + (' j' if just else '')
+            inner = ''.join(f'<b>{text_html(t, pid == "profile")}</b>' if bold else text_html(t, pid == 'profile')
+                            for bold, t in segs)
+            lines.append(f'<span class="{cls}" style="--ls:{num(ls)}" data-w="{num(wl)}">{inner}</span>')
         comps.append(
             f'  <div class="c txt" style="--x:{num(b["x"])};--y:{num(top)};--fs:{num(s)};--lh:{num(lh)};color:{b["c"]};--d:.6;--o:{min(order, 18)}">'
             f'<div class="in">{"".join(lines)}</div></div>')

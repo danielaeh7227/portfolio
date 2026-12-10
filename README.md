@@ -21,7 +21,9 @@ Link to any page with its name or number: `portfolio.html#wcp`, `portfolio.html#
 
 The Keynote was exported to PDF, then split into layers: a background per page, one transparent image per picture (`assets/img/pf/NN/`), and the text, rules and boxes with their positions (`tools/pages.json`). `tools/build_portfolio.py` turns that, plus the titles, timings and speaker notes in `tools/meta.py`, into `portfolio.html`.
 
-Text is real text, not pictures. The browser fits each line to the width it has in the Keynote, so line breaks match.
+Text is real text, not pictures, set in Bodoni MT like the Keynote (Bodoni Moda from Google Fonts where Bodoni MT isn't installed). The browser fits each line to the width it has in the Keynote, so line breaks match.
+
+The text, line breaks and label box widths come from a PDF exported on a Mac that has Bodoni MT (`python3 tools/extract_text.py that.pdf`). A Mac without the font swaps in Helvetica and reflows the lines.
 
 ## Structure
 
