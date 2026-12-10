@@ -1,4 +1,4 @@
-/* Case studies: STAR slides (Situation, Task, Action, Result).
+/* Case studies: context, role, what was done, outcome and lesson.
    Builds on intro.css (night theme, text column, picture wall) and showcase.css (stage, layers, controls). */
 
 /* Picture walls on the right, edge to edge */
@@ -10,12 +10,6 @@
 .cases .tile.fit { background: #fff; }
 .cases .tile.fit img { object-fit: contain; filter: none; }
 
-/* STAR tracker above each slide's label: the current step is lit */
-.star { display: flex; gap: 10px; list-style: none; margin: 0 0 40px; padding: 0; font: 400 15px/1 var(--sans); }
-.star li { display: flex; align-items: center; gap: 8px; padding: 9px 14px 9px 9px; border: 1px solid #2e2e2e; color: #6f6f6f; }
-.star li b { display: grid; place-items: center; width: 26px; height: 26px; font: 400 18px/1 "Bodoni MT", "Bodoni Moda", serif; color: #8a8a8a; border: 1px solid #3a3a3a; }
-.star li.on { border-color: #ff3b30; color: #f2f2f2; }
-.star li.on b { background: #ff3b30; border-color: #ff3b30; color: #fff; }
 
 /* Result numbers in a 2 x 2 grid */
 .cases .stats.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; margin: 0 0 36px; }
