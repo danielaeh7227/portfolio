@@ -4,151 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Ang portfolio review</title>
-<meta name="claude:search" content="A personal portfolio shopfront for a product design leader, laid out like a printed portfolio with a red career timeline from 2004 to the present. Visitors scroll an introduction, a flashback rail of past work, and three detailed case studies with image galleries; pressing N shows speaker notes. Similar to a design case-study microsite or interview presentation.">
+<meta name="claude:search" content="A portfolio shopfront for a product design leader. A dark hero card with a red career timeline opens onto tabs of cards that link into a presentation deck: a chronological About section and three case studies. Similar to a project review hub or interview presentation site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
 
-<header class="top"><div class="wrap">
-  <a class="mono" href="#top">D<span>/</span>A</a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#about" class="hide">About</a><a href="#flashback">Flashback</a><a href="#cases">Case studies</a><a href="#uob" class="hide">For UOB</a>
-  </nav>
+<header class="top"><div class="in">
+  <a class="mono" href="#top" aria-label="Daniel Ang, home">D<span>/</span>A</a>
+  <a class="btn" href="https://www.linkedin.com/in/danielangmy/">LinkedIn ↗</a>
 </div></header>
 
-<section class="band hero" id="top"><div class="wrap">
-  <div class="lead">
+<main class="page" id="top">
+
+  <section class="hero" aria-labelledby="name">
     <div>
-      <h1>Daniel Ang</h1>
+      <h1 id="name">Daniel Ang</h1>
       <p class="role">Head of Product Design · Payments, AI experience and design systems</p>
+      <p class="pitch">Twenty years turning complex technology into experiences people trust: from agency campaigns, to AI and AR on QQ, to WeChat Pay in Hong Kong and Malaysia.</p>
+      <div class="ctas">
+        <a class="btn solid" href="deck.html">Deck →</a>
+        <a class="btn" href="deck.html#overview">About</a>
+        <a class="btn" href="deck.html#qq">Case studies</a>
+      </div>
     </div>
-    <div>
-      <p class="pitch">Twenty years turning complex technology into experiences people trust: from award-winning campaigns, to AI and AR on QQ, to WeChat Pay in Hong Kong and Malaysia.</p>
-      <div class="ctas"><a class="btn solid" href="#cases">Case studies →</a><a class="btn" href="#about">About</a><a class="btn" href="#flashback">Flashback</a></div>
+    <nav class="rail" aria-label="Career timeline">
+      <a href="deck.html#y2011"><img src="assets/img/work/2011-wunderman-land-rover.jpg" alt="Land Rover Virtual Driving Experience"><i>2011</i><b>Wunderman</b></a>
+      <a href="deck.html#y2017"><img src="assets/img/work/2018-qq-chinese-new-year.jpg" alt="QQ Chinese New Year game"><i>2017</i><b>QQ</b></a>
+      <a href="deck.html#y2019"><img src="assets/img/cases/qq/cm-show-overview.jpg" alt="QQ CM Show"><i>2019</i><b>CM Show</b></a>
+      <a href="deck.html#y2021"><img src="assets/img/cases/wechat-pay/app-screens.jpg" alt="WeChat Pay HK"><i>2021</i><b>WeChat Pay</b></a>
+    </nav>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Portfolio">
+    <button role="tab" id="t-about" aria-controls="p-about" aria-selected="true">About</button>
+    <button role="tab" id="t-cases" aria-controls="p-cases" aria-selected="false" tabindex="-1">Case studies</button>
+    <button role="tab" id="t-uob" aria-controls="p-uob" aria-selected="false" tabindex="-1">For UOB</button>
+  </div>
+
+  <!-- About: chronological -->
+  <section class="panel" id="p-about" role="tabpanel" aria-labelledby="t-about">
+    <div class="grid">
+      <article class="card">
+        <span class="yr">2004 to 2010 · Kuala Lumpur</span>
+        <h3>Foundations</h3>
+        <p>Computing and front-end, then branding and digital media. RHB Simplified Internet Banking (2009).</p>
+        <div class="links"><a href="deck.html#overview">Overview</a><a href="deck.html#y2004">Foundations</a></div>
+      </article>
+      <article class="card">
+        <span class="yr">2011 to 2015 · Shanghai</span>
+        <h3>Wunderman</h3>
+        <p>Senior art director to associate creative director. Jaguar Land Rover China, Ford, Citibank.</p>
+        <div class="links"><a href="deck.html#y2011">Agency years</a></div>
+      </article>
+      <article class="card">
+        <span class="yr">2015 to 2019 · Tencent</span>
+        <h3>Hardware to QQ</h3>
+        <p>Qlippie and Qrobot, QQ SVIP, and a Chinese New Year game for 120M+ users.</p>
+        <div class="links"><a href="deck.html#y2015">Smart hardware</a><a href="deck.html#y2017">QQ at scale</a></div>
+      </article>
+      <article class="card">
+        <span class="yr">2019 to 2021 · Tencent QQ</span>
+        <h3>AI, AR and avatars</h3>
+        <p>CM Show and QQ Lenses &amp; Effects. A 30+ person team across three cities.</p>
+        <div class="links"><a href="deck.html#y2019">At a glance</a><a href="deck.html#qq">Case 1</a></div>
+      </article>
+      <article class="card">
+        <span class="yr">2021 to 2026 · Tencent FiT</span>
+        <h3>WeChat Pay HK &amp; Malaysia</h3>
+        <p>Payments, rebrand, design system and a regulated licence exit.</p>
+        <div class="links"><a href="deck.html#y2021">At a glance</a><a href="deck.html#wcp">Case 2</a></div>
+      </article>
+      <article class="card">
+        <span class="yr">2026 · Studio20</span>
+        <h3>Chief Product Officer</h3>
+        <p>An AI benefits platform where Ben flags and people decide.</p>
+        <div class="links"><a href="deck.html#y2026">Now</a><a href="deck.html#myben">Case 3</a></div>
+      </article>
     </div>
-  </div>
-  <div class="rail">
-    <div class="pins" id="pins"></div>
-    <div class="ends"><span>2004</span><span>Present</span></div>
-  </div>
-</div></section>
+  </section>
 
-<section class="band" id="about"><div class="wrap about">
-  <div>
-    <h2>Designer, technologist, operator</h2>
-    <p>I started in computing and front-end development, then built brands and digital media in Kuala Lumpur. At Wunderman Shanghai I rose from senior art director to associate creative director, leading digital work for Jaguar Land Rover China, Ford China and Citibank.</p>
-    <p>At Tencent, from 2015 to 2026, I moved into full product experience: smart hardware, then AR and AI on QQ, then five years leading design for WeChat Pay in Hong Kong and Malaysia, under central-bank rules.</p>
-    <p>Since November 2026 I am Chief Product Officer at Studio20, leading an AI-powered benefits platform for an insurance broker in Malaysia.</p>
-    <p class="langs">Works in English, Mandarin, Cantonese and Malay · Based in Kuala Lumpur · <a href="https://www.linkedin.com/in/danielangmy/">LinkedIn ↗</a></p>
-  </div>
-  <div class="figs">
-    <div><b>20+</b><span>years across creative, product and technology</span></div>
-    <div><b>30+</b><span>designers, technical artists and engineers led across 3 cities</span></div>
-    <div><b>1M+</b><span>monthly active users on WeChat Pay HK and Malaysia</span></div>
-    <div><b>+240%</b><span>cross-boundary payment volume within a month</span></div>
-    <div><b>−25%</b><span>design-to-coding time with the WeChat Pay HK design system</span></div>
-    <div><b>120M+</b><span>users reached by a QQ Chinese New Year game</span></div>
-  </div>
-</div></section>
-
-<section class="band fb" id="flashback"><div class="wrap">
-  <div class="fbhead"><h2>Flashback, 2004 to now</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div></div>
-  <div class="track" id="track"></div>
-</div></section>
-
-<section class="band cases" id="cases"><div class="wrap">
-  <h2>Three case studies</h2>
-  <p>Each one shows a different side of designing AI and money for people: delight, trust, and control.</p>
-  <div class="ccards">
-    <a class="cc c1" href="#qq"><span class="tag">Direct AI · Tencent QQ</span><h3>CM Show with QQ Lenses &amp; Effects</h3><p>3D avatars and camera effects powered by computer vision and generative AI, built by a 30+ person team.</p><span class="go">Read case →</span></a>
-    <a class="cc c2" href="#wcp"><span class="tag">Payments · Tencent FiT</span><h3>WeChat Pay HK, and the Malaysia SVF exit</h3><p>One trusted brand, a design system, cross-boundary payments, and a regulated wind-down.</p><span class="go">Read case →</span></a>
-    <a class="cc c3" href="#myben"><span class="tag">Current · Studio20</span><h3>myBen, an AI benefits platform</h3><p>Three narrow AI roles, one rule: Ben flags, people decide.</p><span class="go">Read case →</span></a>
-  </div>
-</div></section>
-
-<section class="band case c1" id="qq"><div class="wrap">
-  <div class="head">
-    <div>
-      <span class="kick">Case 1 · Tencent QQ · 2019 to 2021</span>
-      <h2>CM Show with QQ Lenses &amp; Effects</h2>
-      <p>CM Show was QQ's 3D avatar social space: users built a character, changed outfits and decorated their own room. QQ Lenses &amp; Effects brought AR and AI into the QQ camera. I led creative, art and technical direction for both, as Associate Design Director in Tencent's social entertainment design centres.</p>
+  <!-- Case studies -->
+  <section class="panel" id="p-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+    <div class="grid">
+      <article class="card case qq">
+        <span class="tag">Direct AI · Tencent QQ</span>
+        <h3>CM Show with QQ Lenses &amp; Effects</h3>
+        <p>3D avatars and camera effects with computer vision and generative AI.</p>
+        <div class="links"><a href="deck.html#qq">Context</a><a href="deck.html#qq-pipeline">Pipeline</a><a href="deck.html#qq-lenses">AI in the camera</a><a href="deck.html#qq-result">Lesson</a></div>
+      </article>
+      <article class="card case wcp">
+        <span class="tag">Payments · Tencent FiT</span>
+        <h3>WeChat Pay HK, and the Malaysia SVF exit</h3>
+        <p>One trusted brand, cross-boundary payments, a design system with AI in the workflow, and a regulated wind-down.</p>
+        <div class="links"><a href="deck.html#wcp">Challenge</a><a href="deck.html#wcp-brand">Brand</a><a href="deck.html#wcp-crossborder">Cross-boundary</a><a href="deck.html#wcp-system">Design system</a><a href="deck.html#wcp-regulator">Regulator</a></div>
+      </article>
+      <article class="card case myben">
+        <span class="tag">Current · Studio20</span>
+        <h3>myBen, an AI benefits platform</h3>
+        <p>Three narrow AI roles, one rule: Ben flags, people decide.</p>
+        <div class="links"><a href="deck.html#myben">Context</a><a href="deck.html#myben-phases">Phases</a><a href="deck.html#myben-status">Where it stands</a></div>
+      </article>
     </div>
-    <div class="stats">
-      <div><b>~20M</b><span>CM Show monthly users at peak</span></div>
-      <div><b>30+</b><span>people in Shenzhen, Shanghai and Seoul</span></div>
-      <div><b>2021</b><span>PCG Technology Breakthrough Award, generative AI</span></div>
+  </section>
+
+  <!-- For UOB -->
+  <section class="panel" id="p-uob" role="tabpanel" aria-labelledby="t-uob" hidden>
+    <div class="grid">
+      <article class="card">
+        <h3>What I would bring</h3>
+        <p>AI flags, people decide. Foundations first. One system, five markets. Design with the regulator.</p>
+        <div class="links"><a href="deck.html#uob">Principles</a></div>
+      </article>
+      <article class="card">
+        <h3>Close</h3>
+        <p>Thank you, and how I can be reached.</p>
+        <div class="links"><a href="deck.html#thanks">Thank you</a></div>
+      </article>
+      <article class="card locked">
+        <h3>Next conversation</h3>
+        <p>Opens after the interview.</p>
+      </article>
     </div>
-  </div>
-  <div class="chap">
-    <article><h3>The problem</h3><p>A living avatar world needs new 2D and 3D assets constantly: outfits, rooms, effects. A manual process could not keep up, and quality had to hold at QQ's scale.</p></article>
-    <article><h3>A pipeline, not a hand-off</h3><p>I set up one pipeline linking art, technical art and engineering, with seven technical-art roles: shaders, simulation, asset management, build tools, and one focused on AI-based generative art and creative shading. Asset output sped up and update cycles shortened.</p></article>
-    <article><h3>AI in the camera</h3><p>On QQ Lenses &amp; Effects, computer vision tracked faces and expressions so effects could respond to what people did, and generative effects transformed faces, such as a Children's Day childhood portrait to save and share.</p></article>
-    <article><h3>Designing trust into play</h3><p>The AI was acting on a person's face. So people saw the result before sharing, could retake or switch effects in one tap, and chose what to save. Delight only works when people feel in control.</p></article>
-  </div>
-  <p class="lesson">When AI acts on something personal, a face then and money now, people need to preview it, adjust it and own the result.</p>
-  <div class="gal" data-set="qq"></div>
-</div></section>
+  </section>
 
-<section class="band case c2" id="wcp"><div class="wrap">
-  <div class="head">
-    <div>
-      <span class="kick">Case 2 · Tencent FiT Overseas e-Wallet · 2021 to 2026</span>
-      <h2>WeChat Pay HK, and the Malaysia SVF exit</h2>
-      <p>Weixin Pay is a household name in the Chinese Mainland, but in Hong Kong and Malaysia it was a newer name. People needed it to feel familiar, local, simple and safe enough to trust with their money, all within central-bank rules. I led product design and design operations, with a team of seven designers working alongside marketing, compliance and the Shenzhen product teams.</p>
-    </div>
-    <div class="stats">
-      <div><b>1M+</b><span>monthly active users</span></div>
-      <div><b>+240%</b><span>cross-boundary volume within a month</span></div>
-      <div><b>−25%</b><span>design-to-coding time</span></div>
-      <div><b>~35%</b><span>more efficient campaign operations</span></div>
-    </div>
-  </div>
-  <div class="chap">
-    <article><h3>One trusted brand</h3><p>We rebuilt how the brand showed up: logo, mascot, online and offline campaigns, motion and the in-app experience. A QR stand in a mall, a poster on the MTR and the app had to feel like one brand speaking in one voice.</p></article>
-    <article><h3>Cross-boundary payments</h3><p>I designed the Hong Kong–Mainland cross-boundary payment experience around how people really spend across the border. At MTR Lok Ma Chau, we planned each pillar around a use case: ride-hailing, supermarkets, Dianping, Pinduoduo. Volume rose 240% in a month and won the FiT Business Breakthrough Award (January 2024).</p></article>
-    <article><h3>A system that scales, with AI in the workflow</h3><p>The WeChat Pay HK design system covered principles, grid, components, service templates, motion and campaign standards. On top of it, we added Stable Diffusion with ControlNet to turn sketches into illustrations, fill colour and apply consistent styles. The AI generated options; designers chose, refined and checked them for brand and compliance.</p></article>
-    <article><h3>Designing with the regulator</h3><p>At the end of 2023 I led the design and communications taskforce for WeChat Pay Malaysia's SVF licence exit, with compliance, legal and Bank Negara Malaysia, so that what users were told, and when, matched exactly what the regulator expected.</p></article>
-  </div>
-  <p class="lesson">In financial products, brand isn't decoration. Consistency is what makes people feel safe, and that is what makes them try a product and keep using it.</p>
-  <div class="gal" data-set="wcp"></div>
-</div></section>
+  <footer class="foot">
+    <span>Daniel Ang · Portfolio review, December 2026</span>
+    <span>In the deck: ← → to move, N for speaker notes, Esc for home.</span>
+  </footer>
+</main>
 
-<section class="band case c3" id="myben"><div class="wrap">
-  <div class="head">
-    <div>
-      <span class="kick">Case 3 · Studio20 · current work</span>
-      <h2>myBen, an AI benefits platform</h2>
-      <p>An early-stage platform for an insurance broker in Malaysia, newly awarded to Studio20. I led the product planning, the UX and UI design and the overall brand. The broker's global system can't publish flexible benefits plans, so plans go out as fixed packages, and local changes wait in a global queue.</p>
-      <span class="note">Shared in confidence. Early-stage client work: no client data or screens shown, and no results yet.</span>
-    </div>
-    <div class="ben"><div class="ball" role="img" aria-label="Ben, a round stress-ball character"></div><p style="margin:0">Ben is the face of the AI: a slightly goofy stress ball, because people meet it at stressful moments like medical bills. Soft outside, solid inside.</p></div>
-  </div>
-  <div class="phases">
-    <div class="ph3"><i>Phase 1</i><h3>Design &amp; enrol</h3><p>The broker designs flexible plans; HR agrees the cost; employees choose and enrol.</p><div class="role3"><b>Ben as guardrail</b> catches plan-setup errors before lock-in.</div></div>
-    <div class="ph3"><i>Phase 2</i><h3>Integrate &amp; centralise</h3><p>Claims, billing, hospital admissions and health screening, brought in-house on one record.</p><div class="role3"><b>Ben as sentinel</b> flags unusual claims and billing gaps.</div></div>
-    <div class="ph3"><i>Phase 3</i><h3>Enrich &amp; empower</h3><p>Wellness partners, preventive care and renewal analytics.</p><div class="role3"><b>Ben as predictor</b> suggests perks for approval and forecasts loss ratio.</div></div>
-  </div>
-  <p class="lesson">Ben flags, people decide. Bounded AI roles, data kept in-country under the PDPA, and a pilot with a clear go or no-go gate before anything scales.</p>
-</div></section>
-
-<section class="band uob" id="uob"><div class="wrap">
-  <h2>What I would bring to UOB</h2>
-  <div class="pr">
-    <div><h3>AI flags, people decide</h3><p>Useful, explainable, easy to override, and handing over to a human when it should.</p></div>
-    <div><h3>Foundations first</h3><p>A design system and clear standards let AI produce work that stays on-brand and compliant.</p></div>
-    <div><h3>One system, five markets</h3><p>Shared patterns with local language, payment rails and regulation built in.</p></div>
-    <div><h3>Design with the regulator</h3><p>Compliance as a design partner from day one, not a final checkpoint.</p></div>
-  </div>
-</div></section>
-<footer class="band" style="padding-block:24px"><div class="wrap"><span>Daniel Ang · Portfolio review for UOB, December 2026</span><span>Press N for speaker notes · <button type="button" class="btn" id="nb" style="min-height:36px;padding:0 12px;font-size:13px">Notes</button></span></div></footer>
-
-<aside class="notes" id="notes" aria-live="polite"><b id="nt">Speaker notes</b><div id="nx"></div></aside>
-<div class="lb" id="lb" role="dialog" aria-label="Image viewer"><button class="x" type="button" aria-label="Close">×</button><button class="l" type="button" aria-label="Previous image">←</button><img id="lbi" alt=""><button class="r" type="button" aria-label="Next image">→</button><p id="lbc"></p></div>
-
-<script src="assets/js/content.js"></script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/home.js"></script>
 </body>
 </html>

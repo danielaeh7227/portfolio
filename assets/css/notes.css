@@ -1,0 +1,16 @@
+/* Speaker notes window: large, calm text for reading while presenting. Always dark. */
+html, body { height: 100%; }
+body.presenter { background: #111214; color: #f1f1f1; display: grid; grid-template-rows: auto 1fr auto; color-scheme: dark; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 18px 24px; border-bottom: 1px solid #2a2b2f; font: 600 17px var(--sans); }
+.num { color: #ff8c8c; font-variant-numeric: tabular-nums; }
+.meta { display: flex; gap: 18px; color: #a9a9ad; font-size: 15px; }
+.meta #left { color: #fff; }
+.notes { overflow: auto; padding: 22px 24px; }
+.notes p { font-size: clamp(19px, 2.6vw, 24px); line-height: 1.5; margin: 0 0 16px; max-width: 60ch; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 24px; border-top: 1px solid #2a2b2f; font-size: 15px; color: #a9a9ad; }
+.next b { color: #f1f1f1; font-weight: 600; }
+.clock { display: flex; align-items: center; gap: 10px; font: 600 22px var(--sans); color: #fff; font-variant-numeric: tabular-nums; }
+.foot button { min-width: 44px; height: 44px; border-radius: 999px; border: 1px solid #3a3b40; background: #1b1c1f; color: #fff; font: 600 15px var(--sans); cursor: pointer; padding: 0 14px; }
+.foot button:hover { background: #26272b; }
+.clock button { font-size: 13px; height: 36px; }
+.nav { display: flex; gap: 8px; }

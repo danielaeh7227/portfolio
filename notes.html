@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker notes</title>
+<meta name="claude:search" content="A presenter view for a slide deck: shows the current slide's speaker notes, suggested time, minutes left, the next slide and an elapsed timer, and moves the deck forward and back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/notes.css">
+</head>
+<body class="presenter">
+  <header class="head">
+    <div><span class="num" id="num">–</span> <span id="title">Waiting for the deck</span></div>
+    <div class="meta"><span id="min"></span><span id="left"></span></div>
+  </header>
+
+  <main class="notes" id="notes">
+    <p>Open the deck and press N. This window follows the slide you are on.</p>
+  </main>
+
+  <footer class="foot">
+    <div class="next">Next: <b id="next">–</b></div>
+    <div class="clock"><span id="elapsed">00:00</span><button type="button" id="reset" title="Restart the timer">Reset</button></div>
+    <div class="nav"><button type="button" id="prev" aria-label="Previous slide">←</button><button type="button" id="fwd" aria-label="Next slide">→</button></div>
+  </footer>
+
+  <script src="assets/js/notes.js"></script>
+</body>
+</html>

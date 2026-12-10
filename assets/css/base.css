@@ -1,0 +1,32 @@
+/* Shared tokens and basics for every page.
+   Look: Daniel's printed portfolio. White pages, near-black ink, a fine red timeline,
+   Bodoni Moda for names and titles, Inter for reading. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0f1012);
+  --ink: light-dark(#141414, #f1f1f1);
+  --mute: light-dark(#5c5c5c, #a9a9ad);
+  --line: light-dark(#e6e6e6, #2a2b2f);
+  --card: light-dark(#f6f6f4, #18191c);
+  --red: #d62a2a;
+  /* Case colours */
+  --qq: #0d1030;
+  --wcp: #0a7d3e;
+  --myben: #2a1240;
+  --serif: "Bodoni Moda", Georgia, serif;
+  --sans: Inter, system-ui, -apple-system, sans-serif;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+.mono { font: 700 22px var(--serif); text-decoration: none; letter-spacing: -.04em; }
+.mono span { color: var(--red); }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid currentColor; font: 600 15px var(--sans); text-decoration: none; background: none; color: inherit; cursor: pointer; }
+.btn.solid { background: var(--red); border-color: var(--red); color: #fff; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
