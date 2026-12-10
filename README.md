@@ -45,6 +45,7 @@ portfolio/
 │   │   └── notes.css       Speaker notes window
 │   ├── js/
 │   │   ├── home.js         Home tabs
+│   │   ├── nav.js          Keeps links to the site's own pages in the same tab
 │   │   ├── showcase.js     Navigation, transitions, parallax, notes link
 │   │   └── notes.js        Notes window
 │   └── img/
