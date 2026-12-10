@@ -1,74 +1,93 @@
 # Daniel Ang · Portfolio review
 
-A one-page portfolio shopfront: an introduction, a flashback of past work, and three case studies (QQ CM Show with Lenses & Effects, WeChat Pay HK with the Malaysia SVF exit, and myBen). Press **N** on the page to show speaker notes for the section in view.
+A portfolio shopfront that works like a project review site: a home page with tabs of cards, each linking straight into a presentation deck, and a speaker notes window for presenting.
 
-It is a static site. It can be served by a Cloudflare Worker (the same setup as a `workers.dev` prototype link, with an optional sign-in) or by GitHub Pages.
+- **Home** (`index.html`): hero card with a career timeline, then tabs for About, Case studies and For UOB. Every link opens the deck at a specific slide.
+- **Deck** (`deck.html`): 24 slides at 16:9. About runs in order from 2004 to 2026, then three cases (QQ CM Show with Lenses & Effects, WeChat Pay HK with the Malaysia SVF exit, myBen), then the close.
+- **Speaker notes** (`notes.html`): press **N** in the deck to open it in its own window. It follows the slide you are on and shows the notes, suggested time, minutes left, the next slide and an elapsed timer. Its arrow keys and buttons move the deck too.
+
+## Presenting
+
+1. Open `deck.html` (or click **Deck** on the home page).
+2. Press **N**. Drag the notes window to your laptop screen and put the deck on the shared screen.
+3. Move with **→ / Space** and **←**, from either window. **Home** and **End** jump to the first and last slide. **Esc** goes back to the home page.
+
+If the browser blocks pop-ups, **N** shows the notes in a panel at the bottom of the deck instead. Allow pop-ups for the site to get the separate window.
+
+Link to any slide with its name or number: `deck.html#wcp`, `deck.html#y2011`, `deck.html#5`.
 
 ## Structure
 
 ```
 portfolio/
-├── index.html                   # The page: layout and written copy
+├── index.html              Home: hero, tabs, cards
+├── deck.html               All slides, each with its speaker notes
+├── notes.html              Speaker notes window
 ├── assets/
-│   ├── css/site.css             # All styles (colour tokens at the top)
-│   ├── js/content.js            # Flashback entries, gallery images and captions, speaker notes
-│   ├── js/site.js               # Renders content.js, gallery viewer, notes panel
+│   ├── css/
+│   │   ├── base.css        Shared colours, type, buttons
+│   │   ├── home.css        Home page
+│   │   ├── deck.css        Slide layouts and deck controls
+│   │   └── notes.css       Speaker notes window
+│   ├── js/
+│   │   ├── home.js         Home tabs
+│   │   ├── deck.js         Slide navigation, scaling, notes link
+│   │   └── notes.js        Notes window
 │   └── img/
-│       ├── work/                # Flashback images, named by year
+│       ├── work/           About images, named by year
 │       └── cases/
-│           ├── qq/              # Case 1 images
-│           └── wechat-pay/      # Case 2 images
-├── src/worker.js                # Cloudflare Worker: serves the site, optional sign-in
-├── wrangler.jsonc               # Cloudflare Worker config
-├── .assetsignore                # Files Cloudflare should not serve
-└── package.json                 # dev and deploy scripts
+│           ├── qq/         Case 1 images
+│           └── wechat-pay/ Case 2 images
+├── src/worker.js           Cloudflare Worker: serves the site, optional sign-in
+├── wrangler.jsonc          Cloudflare config
+├── .assetsignore           Files Cloudflare should not serve
+└── package.json            dev and deploy scripts
 ```
 
-All paths are relative, so `index.html` also works opened straight from your computer, on GitHub Pages, or on any static host.
-
-## Where to edit
+## Editing
 
 | To change | Edit |
 | --- | --- |
-| Headline, About text, case-study copy, UOB principles | `index.html` |
-| Flashback cards and hero timeline pins | `flashback` in `assets/js/content.js` |
-| Case galleries (images and captions) | `galleries` in `assets/js/content.js` |
-| Speaker notes (press N) | `notes` in `assets/js/content.js`, keyed by section id |
-| Colours, type, spacing | `assets/css/site.css` (colour tokens are at the top) |
-| Images | Add files under `assets/img/` and point to them from `content.js` |
+| A slide's text or image | Its `<section class="slide">` in `deck.html` |
+| Speaker notes | The `<div class="notes">` inside that slide |
+| Time per slide | `data-min` on the slide; the notes window adds these up for "min left" |
+| Slide order | Move the `<section>`; numbers update automatically |
+| A link name | `data-id` on the slide, then the matching `deck.html#...` links in `index.html` |
+| Home cards and tabs | `index.html` |
+| Colours and type | `assets/css/base.css` |
+| Slide layouts | `assets/css/deck.css` |
+
+Slide colour themes: add `dark`, `qq`, `wcp` or `myben` to a slide's class. No class gives a white slide.
 
 ## Run locally
 
+Open `index.html` in a browser. The notes window needs a local server in some browsers:
+
+```bash
+npx serve .
+```
+
+## Deploy
+
+**Cloudflare Workers** (supports a sign-in):
+
 ```bash
 npm install
-npm run dev          # opens on http://localhost:8787
-```
-
-For a quick look without Cloudflare, open `index.html` in a browser, or run `npx serve .`.
-
-## Deploy to Cloudflare
-
-```bash
 npx wrangler login
-npm run deploy       # publishes to https://daniel-ang-portfolio.<your-subdomain>.workers.dev
+npm run deploy
 ```
 
-## Or publish with GitHub Pages
-
-In the repo, open Settings → Pages, choose "Deploy from a branch", select `main` and `/ (root)`. GitHub Pages has no sign-in, and on a free plan a Pages site is public even when the repo is private.
-
-## Optional sign-in (Cloudflare only)
-
-Without secrets, the site is open to anyone with the link. To require a username and password, set two secrets (they are never stored in this repo):
+To require a username and password, set two secrets. They are never stored in this repo:
 
 ```bash
 npx wrangler secret put SITE_USER
 npx wrangler secret put SITE_PASSWORD
 ```
 
-Delete both secrets to open the site again.
+**GitHub Pages** (no sign-in): Settings → Pages → Deploy from a branch → `main`, `/ (root)`. On a free plan a Pages site is public even when the repo is private.
 
 ## Notes
 
 - Images come from the detailed design portfolio (2026).
 - myBen is early-stage client work: no client data or screens are shown. Check with Studio20 before naming the client.
+- Text in `[square brackets]` in the speaker notes is a detail still to confirm.
