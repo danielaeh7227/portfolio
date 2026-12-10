@@ -29,9 +29,7 @@ body.deck { background: #0c0c0c; overflow: hidden; }
 
 /* Tag on section openers */
 .slide .tag { margin-top: 34px; }
-.slide .tag b { font-size: 20px; padding: 8px 6px 8px 10px; }
-.slide .tag i { font-size: 18px; }
-.slide.qq .tag b, .slide.wcp .tag b, .slide.myben .tag b, .slide.dark .tag b { background: #fff; color: #111; }
+.slide .tag i { font-size: 19px; }
 
 /* Type */
 .slide h2 { font-size: 74px; font-weight: 400; margin: 34px 0 26px; max-width: 1300px; }
@@ -98,8 +96,7 @@ body.deck { background: #0c0c0c; overflow: hidden; }
 .stl .pt.end::before { background: #fff; border: 1px solid var(--ink); }
 .stl .pt .y { font: 400 16px var(--serif); letter-spacing: .1em; color: #c4c4c4; white-space: nowrap; display: block; }
 .stl .pt .z { position: absolute; top: 48px; left: 0; white-space: nowrap; color: #c4c4c4; }
-.stl .pt .z b { display: block; font: 400 16px/1.2 var(--zh); letter-spacing: .12em; }
-.stl .pt .z i { display: block; font: 400 12px var(--serif); font-style: normal; letter-spacing: .2em; }
+.stl .pt .z i { display: block; font: 400 14px var(--serif); font-style: normal; letter-spacing: .04em; }
 .stl .pt.on .y, .stl .pt.on .z { color: var(--ink); }
 .stl .pt.end { right: 0; }
 .stl .pt.end .y, .stl .pt.end .z { right: 0; left: auto; text-align: right; }

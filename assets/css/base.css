@@ -14,7 +14,6 @@
   --myben: #2a1240;
   --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --sans: Inter, "Helvetica Neue", Arial, sans-serif;
-  --zh: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
 }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 300 16px/1.65 var(--sans); overflow-x: clip; }
@@ -31,10 +30,9 @@ b, strong { font-weight: 600; }
 /* Widely spaced serif, the portfolio's English subtitle style */
 .spaced { font-family: var(--serif); letter-spacing: .28em; }
 
-/* Portfolio tag: Chinese in a black block, spaced English beneath, short red rule */
+/* Portfolio tag: widely spaced English with a short red rule */
 .tag { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0; }
-.tag b { background: var(--ink); color: #fff; font: 400 15px/1 var(--zh); letter-spacing: .25em; padding: 6px 4px 6px 8px; }
-.tag i { font: 400 14px/1.3 var(--serif); font-style: normal; letter-spacing: .3em; }
+.tag i { font: 400 15px/1.3 var(--serif); font-style: normal; letter-spacing: .3em; }
 .tag::after { content: ""; width: 22px; height: 1px; background: var(--red); margin-top: 6px; }
 
 /* Square, raw buttons */

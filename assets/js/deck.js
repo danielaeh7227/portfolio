@@ -13,29 +13,28 @@
   // Career timeline along the foot of About slides, as in the printed portfolio.
   // data-era on a slide picks which point is active (0 = 2004 ... 6 = Present).
   const ERAS = [
-    ['2004', '品牌与媒体', 'Branding & Media'],
-    ['2010', '广告', 'Advertising'],
-    ['2015', '智能硬件', 'IoT'],
-    ['2017', '增值服务', 'Value Added Services'],
-    ['2019', '社交娱乐', 'Social Entertainment'],
-    ['2021', '金融科技', 'Financial Technology'],
-    ['Present', '产品', 'Product']
+    ['2004', 'Branding & Media'],
+    ['2010', 'Advertising'],
+    ['2015', 'IoT'],
+    ['2017', 'Value Added Services'],
+    ['2019', 'Social Entertainment'],
+    ['2021', 'Financial Technology'],
+    ['Present', 'Product']
   ];
   slides.filter(s => s.dataset.era !== undefined).forEach(s => {
     const on = +s.dataset.era;
     const tl = document.createElement('div');
     tl.className = 'stl';
     tl.setAttribute('aria-hidden', 'true');
-    ERAS.forEach(([y, zh, en], k) => {
+    ERAS.forEach(([y, en], k) => {
       const pt = document.createElement('div');
       const last = k === ERAS.length - 1;
       pt.className = 'pt' + (k === on ? ' on' : '') + (last ? ' end' : '');
       if (!last) pt.style.left = `${(k / (ERAS.length - 1)) * 100}%`;
       const yy = document.createElement('span'); yy.className = 'y'; yy.textContent = y;
       const z = document.createElement('span'); z.className = 'z';
-      const b = document.createElement('b'); b.textContent = zh;
       const i = document.createElement('i'); i.textContent = en;
-      z.append(b, i); pt.append(yy, z); tl.append(pt);
+      z.append(i); pt.append(yy, z); tl.append(pt);
     });
     s.append(tl);
   });
