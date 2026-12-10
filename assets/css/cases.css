@@ -15,7 +15,7 @@
 .cases .stats.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; margin: 0 0 36px; }
 .cases .stats.grid2 .stat span { max-width: none; }
 .cases .stat b { font-size: 56px; }
-.cases h1 { font-size: 58px; }
+.cases h1 { font-size: 52px; }
 
 /* Results in a 3 x 2 grid (key outcomes) */
 .cases .stats.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 56px; margin: 8px 0 0; }
