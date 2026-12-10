@@ -56,9 +56,9 @@
 .cases .tile.left img { object-position: 12% 50%; }
 /* One stat per row, number beside its label, for a narrow text column */
 .cases .stats.rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 8px 0 0; }
-.cases .stats.rows .stat { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: baseline; gap: 20px; }
+.cases .stats.rows .stat { display: block; }
 .cases .stats.rows .stat b { font-size: 56px; white-space: nowrap; }
-.cases .stats.rows .stat span { max-width: none; }
+.cases .stats.rows .stat span { max-width: 460px; }
 .cases .tile.fit.dark { background: #0d0d0d; }
 
 /* Band slides: text across the top, a wide picture band underneath (for wide screenshots) */
