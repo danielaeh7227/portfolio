@@ -36,9 +36,11 @@
 /* Case tabs: pick Case 1 or Case 2; arrows then stay inside that case */
 .casetabs { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 12; display: flex; gap: 4px; padding: 4px;
   background: rgba(17,17,17,.28); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-  opacity: .55; transition: opacity .3s, background .3s; }
-/* Translucent while you browse; solid again when you reach for it */
+  opacity: 0; transition: opacity .3s, background .3s; }
+/* Hidden while you present; appears when the pointer comes near the top centre, or on keyboard focus */
+.casetabs::before { content: ''; position: absolute; inset: -16px -80px -40px; z-index: -1; }
 .casetabs:hover, .casetabs:focus-within { opacity: 1; background: rgba(17,17,17,.88); }
+@media (hover: none) { .casetabs { opacity: .6; } }
 .casetabs button { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border: 0; background: none; cursor: pointer;
   color: #9a9a9a; font: 400 14px/1 var(--sans); }
 .casetabs button b { font: 400 15px/1 "Bodoni MT", "Bodoni Moda", serif; letter-spacing: .08em; color: #c8c8c8; }
