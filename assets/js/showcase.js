@@ -70,26 +70,43 @@
   };
 
   // Page change: the old page animates out while the new one animates in
+  // Page change: the old page animates out while the new one animates in.
+  // Pressing fast is safe: only one page can be leaving at a time, a pending entrance is
+  // cancelled when you move on, and quick presses skip the exit so pages never stack up.
   const outT = new WeakMap();
+  let enterT = 0, enterRaf = 0, lastGo = 0;
   const go = (n, push) => {
     n = Math.min(Math.max(n, 0), total - 1);
     if (n === i) return;
+    const now = performance.now();
+    const quick = now - lastGo < 450;
+    lastGo = now;
+    clearTimeout(enterT);
+    cancelAnimationFrame(enterRaf);
     const old = pages[i];
+    // clear every page except the one we're leaving
+    pages.forEach(p => {
+      if (p === old) return;
+      clearTimeout(outT.get(p));
+      p.classList.remove('on', 'out');
+    });
     stage.style.setProperty('--dir', n > i ? 1 : -1);
+    const animate = !still.matches && !quick;
     if (old) {
       old.classList.remove('on');
-      if (!still.matches) {
+      clearTimeout(outT.get(old));
+      if (animate) {
         old.classList.add('out');
-        clearTimeout(outT.get(old));
         outT.set(old, setTimeout(() => old.classList.remove('out'), 1300));
+      } else {
+        old.classList.remove('out');
       }
     }
     i = n;
     const cur = pages[i];
-    cur.classList.remove('out');
+    const enter = () => { enterRaf = requestAnimationFrame(() => { if (pages[i] === cur) cur.classList.add('on'); }); };
     // let the outgoing page start leaving before the new one arrives
-    const enter = () => requestAnimationFrame(() => cur.classList.add('on'));
-    if (old && !still.matches) setTimeout(enter, 220); else enter();
+    if (old && animate) enterT = setTimeout(enter, 220); else enter();
     document.getElementById('count').textContent = `${i + 1} / ${total}`;
     if (push !== false) history.replaceState(null, '', '#' + (cur.dataset.id || i + 1));
     send();
