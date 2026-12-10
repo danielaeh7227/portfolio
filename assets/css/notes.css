@@ -1,6 +1,7 @@
 /* Speaker notes window: large, calm text for reading while presenting. Always dark. */
 html, body { height: 100%; }
-body.presenter { background: #111214; color: #f1f1f1; display: grid; grid-template-rows: auto 1fr auto; color-scheme: dark; }
+body.presenter { background: #111214; color: #f1f1f1; display: grid; grid-template-rows: auto auto 1fr auto; color-scheme: dark; }
+[hidden] { display: none !important; }
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 18px 24px; border-bottom: 1px solid #2a2b2f; font: 400 18px var(--serif); letter-spacing: .06em; }
 .num { color: #d9534f; font-variant-numeric: tabular-nums; }
 .meta { display: flex; gap: 18px; color: #a9a9ad; font-size: 15px; }
@@ -14,3 +15,19 @@ body.presenter { background: #111214; color: #f1f1f1; display: grid; grid-templa
 .foot button:hover { background: #26272b; }
 .clock button { font-size: 13px; height: 36px; }
 .nav { display: flex; gap: 8px; }
+
+/* Mode switch: speaker notes (P) or Q&A (N) */
+.modes { display: flex; gap: 4px; padding: 10px 24px 0; }
+.modes button { min-height: 40px; padding: 0 16px; border: 1px solid #3a3b40; background: #1b1c1f; color: #a9a9ad; font: 600 14px var(--sans); cursor: pointer; }
+.modes button[aria-selected="true"] { background: #f1f1f1; color: #111; border-color: #f1f1f1; }
+.modes kbd { font: 600 11px var(--sans); border: 1px solid currentColor; padding: 1px 5px; margin-left: 6px; opacity: .7; }
+.foot.dim .next { visibility: hidden; }
+
+/* Q&A */
+.qa { padding-top: 10px; }
+.qa .qa-h { font: 400 26px var(--serif); color: #fff; margin: 26px 0 6px; padding-top: 14px; border-top: 1px solid #2a2b2f; }
+.qa .qa-h:first-child { margin-top: 6px; border-top: 0; }
+.qa .qa-tip { font-size: 15px !important; color: #a9a9ad; margin: 0 0 12px !important; }
+.qa .qa-item { margin: 0 0 16px; max-width: 70ch; }
+.qa .qa-q { font: 600 18px/1.4 var(--sans) !important; color: #ff8a80; margin: 0 0 4px !important; }
+.qa .qa-a { font-size: clamp(17px, 2.2vw, 20px) !important; line-height: 1.5; margin: 0 !important; }

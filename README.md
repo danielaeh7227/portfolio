@@ -6,13 +6,13 @@ A portfolio shopfront that works like a project review site: a home page with ta
 - **Case studies** (`cases.html`): two cases, each moving from the context and Daniel's role to what was done, the outcome and the lesson: Case 1, QQ Lenses & Effects with CM Show; Case 2, WeChat Pay Hong Kong & Malaysia, with the four places AI was used and their numbers; then what to keep, maintain and build for UOB TMRW. Tabs at the top switch between the two cases, and the arrows stay inside the case you picked (sections carry `data-group`). Same night theme, layers and notes window as the Intro; speaker notes come from the case-study notes, with `[Gap to fill: …]` where a detail is still yours to add. Link to a slide with `cases.html#qq`, `#wcp`, `#wcp-a2` and so on.
 - **Intro** (`intro.html`): seven short slides in a night theme about Daniel's background, written from the opening introduction in the speaker notes, in the same style and with the same two-layer animation and notes window. Edit the text and notes directly in `intro.html`; layout is in `assets/css/intro.css`.
 - **Showcases** (`showcase.html`): the 50 pages of `danielang_designportfolio_2026.key`, rebuilt for the web. Each page has two layers: the background and pictures behind, the text, label boxes and rules in front. The layers animate in and out one after the other, and the front layer floats over the pictures as the pointer moves (parallax). Motion switches off for people who ask their system for reduced motion.
-- **Speaker notes** (`notes.html`): press **N** in the portfolio to open it in its own window. It follows the page you are on and shows the notes, suggested time, minutes left, the next page and an elapsed timer. Its arrow keys and buttons move the portfolio too.
+- **Notes window** (`notes.html`): press **P** on any page, starting from the home page, for speaker notes; press **N** to switch the same window to the interview Q&A (keep · maintain · build for UOB, questions about you, outcome deep-dives, Annie's and Karthik's likely questions, and questions to ask). The Q&A text is in `assets/js/qa.js`. Speaker notes follow you from page to page. It follows the page you are on and shows the notes, suggested time, minutes left, the next page and an elapsed timer. Its arrow keys and buttons move the portfolio too.
 - `deck.html` and `portfolio.html` forward to `showcase.html`, so old links such as `deck.html#wcp` still land on the right page.
 
 ## Presenting
 
 1. Open `showcase.html` (or click **Portfolio** on the home page).
-2. Press **N**. Drag the notes window to your laptop screen and put the portfolio on the shared screen.
+2. Press **P** (from the home page or any slide); **N** switches to Q&A, **P** back. Drag the notes window to your laptop screen and put the portfolio on the shared screen.
 3. Move with **→ / Space** and **←** (or the scroll wheel), from either window. **Home** and **End** jump to the first and last page. **Esc** goes back to the home page.
 
 If the browser blocks pop-ups, **N** shows the notes in a panel at the bottom instead. Allow pop-ups for the site to get the separate window.

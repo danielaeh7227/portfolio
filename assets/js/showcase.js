@@ -1,5 +1,5 @@
 // Showcases: page navigation, two-layer in/out animation, parallax and the speaker notes window.
-// Keys: → / Space / PageDown next · ← / PageUp previous · Home / End · N notes · Esc home
+// Keys: → / Space / PageDown next · ← / PageUp previous · Home / End · P speaker notes · N Q&A notes · Esc home
 {
   const stage = document.getElementById('stage');
   const pages = [...document.querySelectorAll('.ps')];
@@ -70,7 +70,7 @@
     const msg = state();
     try { if (win && !win.closed) win.postMessage(msg, '*'); } catch (e) {}
     try { chan && chan.postMessage(msg); } catch (e) {}
-    renderOverlay(msg);
+    if (ovlMode === 'speaker') renderOverlay(msg);
   };
 
   // Page change: the old page animates out while the new one animates in
@@ -140,11 +140,28 @@
     box.replaceChildren(...(m.notes.length ? m.notes : ['No notes for this page.']).map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
   }
 
-  const openNotes = () => {
-    if (win && !win.closed) { win.focus(); return; }
-    try { win = window.open('notes.html', 'da-notes', 'popup,width=760,height=640'); } catch (e) { win = null; }
-    if (!win) { ovl.classList.toggle('on'); return; }
+  // P opens the speaker notes window; N switches it to the Q&A notes.
+  // If the browser blocks pop-ups, the same notes show in a panel on this page instead.
+  let ovlMode = 'speaker';
+  const showOverlay = mode => {
+    if (ovl.classList.contains('on') && ovlMode === mode) { ovl.classList.remove('on'); return; }
+    ovlMode = mode;
+    ovl.classList.toggle('qa', mode === 'qa');
+    if (mode === 'qa' && window.DA_renderQA) {
+      document.getElementById('oT').textContent = 'Q&A notes';
+      document.getElementById('oL').textContent = 'P for speaker notes';
+      window.DA_renderQA(document.getElementById('oN'));
+    } else renderOverlay(state());
+    ovl.classList.add('on');
+  };
+  const openNotes = (mode = 'speaker') => {
+    let w = null;
+    try { w = window.open('notes.html#' + mode, 'da-notes', 'popup,width=760,height=680'); } catch (e) { w = null; }
+    if (!w) { showOverlay(mode); return; }
+    win = w;
     ovl.classList.remove('on');
+    try { w.focus(); } catch (e) {}
+    setTimeout(send, 300);
   };
 
   // Messages from the notes window
@@ -166,7 +183,8 @@
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); step(-1); }
     else if (k === 'Home') go(range(i)[0]);
     else if (k === 'End') go(range(i)[1]);
-    else if (k === 'n' || k === 'N') openNotes();
+    else if (k === 'p' || k === 'P') openNotes('speaker');
+    else if (k === 'n' || k === 'N') openNotes('qa');
     else if (k === 'Escape') { if (ovl.classList.contains('on')) ovl.classList.remove('on'); else location.href = 'index.html'; }
   });
 
@@ -178,7 +196,9 @@
     const n = pages.findIndex((p, k) => grp(k) === t.dataset.jump);
     if (n >= 0) go(n);
   }));
-  document.getElementById('notesBtn').addEventListener('click', openNotes);
+  document.getElementById('notesBtn').addEventListener('click', () => openNotes('speaker'));
+  const qaBtn = document.getElementById('qaBtn');
+  if (qaBtn) qaBtn.addEventListener('click', () => openNotes('qa'));
   let x0 = null;
   addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; });

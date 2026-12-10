@@ -67,3 +67,10 @@ body.pf { margin: 0; overflow: hidden; background: #111; }
   .layer { transition: none !important; transform: none !important; translate: none !important; }
   .ps.out { visibility: hidden; }
 }
+
+/* Q&A notes in the in-page panel (N), when the notes window is blocked */
+.ovl.qa { max-height: 72vh; }
+.ovl .qa-h { font: 400 22px var(--serif); color: #fff; margin: 18px 0 6px; }
+.ovl .qa-tip { color: #a9a9ad; font-size: 14px !important; }
+.ovl .qa-q { color: #ff8a80; font-weight: 600; margin: 0 0 2px !important; font-size: 16px !important; }
+.ovl .qa-a { margin: 0 0 12px !important; font-size: 16px !important; }

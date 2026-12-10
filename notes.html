@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Speaker notes</title>
-<meta name="claude:search" content="A presenter view for the portfolio presentation: shows the current page's speaker notes, suggested time, minutes left, the next page and an elapsed timer, and moves the portfolio forward and back.">
+<meta name="claude:search" content="A presenter view for the portfolio presentation with two modes, speaker notes (P) and interview Q&amp;A notes (N): shows the current page's speaker notes, suggested time, minutes left, the next page and an elapsed timer, and moves the portfolio forward and back.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
@@ -13,14 +13,21 @@
 <link rel="stylesheet" href="assets/css/notes.css?v=1211">
 </head>
 <body class="presenter">
+  <nav class="modes" role="tablist" aria-label="Notes">
+    <button type="button" role="tab" id="m-speaker" aria-selected="true">Speaker notes <kbd>P</kbd></button>
+    <button type="button" role="tab" id="m-qa" aria-selected="false">Q&amp;A <kbd>N</kbd></button>
+  </nav>
+
   <header class="head">
-    <div><span class="num" id="num">–</span> <span id="title">Waiting for the portfolio</span></div>
+    <div><span class="num" id="num">–</span> <span id="title">Waiting for the site</span></div>
     <div class="meta"><span id="min"></span><span id="left"></span></div>
   </header>
 
   <main class="notes" id="notes">
-    <p>Open the portfolio and press N. This window follows the page you are on.</p>
+    <p>Open the home page and press P. This window follows the page you are on.</p>
   </main>
+
+  <main class="notes qa" id="qa" hidden></main>
 
   <footer class="foot">
     <div class="next">Next: <b id="next">–</b></div>
@@ -28,6 +35,7 @@
     <div class="nav"><button type="button" id="prev" aria-label="Previous page">←</button><button type="button" id="fwd" aria-label="Next page">→</button></div>
   </footer>
 
-  <script src="assets/js/notes.js?v=1211"></script>
+  <script src="assets/js/qa.js?v=1211b"></script>
+  <script src="assets/js/notes.js?v=1211b"></script>
 </body>
 </html>

@@ -21,3 +21,57 @@
   const start = document.getElementById('t-' + location.hash.slice(1));
   if (start) select(start);
 }
+
+// Presenting from the home page: P opens the speaker notes window, N switches it to the Q&A notes.
+// The window keeps following you into the Intro, Case studies and Portfolio pages.
+{
+  const HOME = {
+    type: 'state', home: true, i: 0, total: 1, budget: 45, min: 0.5, left: 0.5,
+    title: 'Home',
+    notes: [
+      'Thank you, Annie and Karthik, for making the time today. Let me give you a short overview of my background.',
+      'Plan: Intro (about 2 minutes), then the case studies: pick Case 1 or Case 2 with the tabs at the top. Keep the UOB slide, keep · maintain · build, for the end.',
+      'Press N any time for the Q&A notes, and P to come back to these speaker notes.'
+    ],
+    next: 'Intro'
+  };
+  let win = null, chan = null;
+  try { chan = new BroadcastChannel('da-deck'); } catch (e) { chan = null; }
+  const send = () => {
+    try { if (win && !win.closed) win.postMessage(HOME, '*'); } catch (e) {}
+    try { chan && chan.postMessage(HOME); } catch (e) {}
+  };
+  const onMsg = d => { if (d && d.cmd === 'hello') send(); };
+  addEventListener('message', e => { if (e.source === win) onMsg(e.data); });
+  if (chan) chan.onmessage = e => onMsg(e.data);
+
+  // In-page panel, used when the browser blocks the pop-up window
+  const ovl = document.getElementById('ovl');
+  let mode = '';
+  const panel = m => {
+    if (!ovl) return;
+    if (ovl.classList.contains('on') && mode === m) { ovl.classList.remove('on'); return; }
+    mode = m;
+    const body = document.getElementById('oN');
+    document.getElementById('oT').textContent = m === 'qa' ? 'Q&A notes' : 'Speaker notes · Home';
+    document.getElementById('oL').textContent = m === 'qa' ? 'P for speaker notes · Esc to close' : 'N for Q&A · Esc to close';
+    if (m === 'qa' && window.DA_renderQA) window.DA_renderQA(body);
+    else body.replaceChildren(...HOME.notes.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+    ovl.classList.add('on');
+  };
+  const open = m => {
+    let w = null;
+    try { w = window.open('notes.html#' + m, 'da-notes', 'popup,width=760,height=680'); } catch (e) { w = null; }
+    if (!w) { panel(m); return; }
+    win = w;
+    try { w.focus(); } catch (e) {}
+    setTimeout(send, 300);
+  };
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === 'p' || e.key === 'P') open('speaker');
+    else if (e.key === 'n' || e.key === 'N') open('qa');
+    else if (e.key === 'Escape' && ovl) ovl.classList.remove('on');
+  });
+  send();
+}
