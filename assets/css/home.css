@@ -8,22 +8,21 @@
 /* Cover: cement panel left, logos, name and buttons right, as on the portfolio's opening page */
 .cover { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(24px, 4vw, 48px) 0 clamp(32px, 4vw, 56px); }
 .cement { aspect-ratio: 1 / 1.05; background: #9a9a98 url("../img/brand/cement-da-cover.jpg") center / cover no-repeat; }
-/* "Prepared for UOB | TMRW" sits on the cement panel, along its foot */
-.cement { position: relative; }
-.cement .for { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 16px; margin: 0; padding: 18px 24px; flex-wrap: wrap;
-  background: rgba(255,255,255,.82); backdrop-filter: blur(4px); }
-.cement .for span { font: 400 12px var(--serif); letter-spacing: .16em; color: var(--mute); }
-.cement .for img { display: block; width: auto; }
-.cement .for .uob { height: 26px; }
-.cement .for .tmrw { height: 20px; }
-.cement .for i { width: 1px; height: 22px; background: var(--rule); }
+/* "Prepared for UOB | TMRW" sits under the buttons, on the same line as the foot of the cement panel */
+.intro { align-self: stretch; display: flex; flex-direction: column; justify-content: center; position: relative; padding-bottom: 70px; }
+.intro .for { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 16px; margin: 0; padding: 18px 0; flex-wrap: wrap; }
+.intro .for span { font: 400 12px var(--serif); letter-spacing: .16em; color: var(--mute); }
+.intro .for img { display: block; width: auto; }
+.intro .for .uob { height: 26px; }
+.intro .for .tmrw { height: 20px; }
+.intro .for i { width: 1px; height: 22px; background: var(--rule); }
 .intro .eyebrow { font-size: 13px; color: var(--mute); margin-bottom: 18px; }
 .intro h1 { font-size: clamp(32px, 4.2vw, 56px); margin-bottom: 14px; }
 .intro .role { font: 400 13px/1.7 var(--serif); letter-spacing: .12em; margin: 0 0 18px; }
 .intro .pitch { color: #444; max-width: 52ch; font-size: 14px; }
 .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 8px; }
 
-@media (max-width: 900px) { .cover { grid-template-columns: 1fr; } .cement { aspect-ratio: 16 / 10; } }
+@media (max-width: 900px) { .cover { grid-template-columns: 1fr; } .cement { aspect-ratio: 16 / 10; } .intro { padding-bottom: 0; } .intro .for { position: static; } }
 /* Tabs */
 .tabs { display: flex; gap: 28px; border-bottom: 1px solid var(--rule); margin: 8px 0 28px; overflow-x: auto; }
 .tabs button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--mute); font: 400 13px var(--serif); letter-spacing: .24em; cursor: pointer; border-bottom: 1px solid transparent; margin-bottom: -1px; }
