@@ -18,9 +18,12 @@
 .intro .wall.c3.r2 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
 .intro .wall.c4 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); grid-auto-flow: dense; }
 .intro .tile.x2 { grid-column: span 2; grid-row: span 2; }
-.intro .wall.myben { grid-template-columns: minmax(0, 1fr) 356px; grid-template-rows: repeat(2, minmax(0, 1fr)); }
-.intro .wall.myben .phone { grid-column: 2; grid-row: 1 / span 2; }
-.intro .wall.myben .phone img { object-position: 0 0; }
+/* myBen: two console screens stacked small on the left, the employee app large on the right */
+.intro .wall.myben { grid-template-columns: minmax(0, 1fr) 500px; gap: 0 4px; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.intro .wall.myben .phone { grid-column: 2; grid-row: 1 / span 2; background: #f7f5fa; }
+.intro .wall.myben .phone img { object-fit: contain; object-position: 50% 50%; }
+.intro .wall.myben .tile:not(.phone) { background: #0d0d0d; }
+.intro .wall.myben .tile:not(.phone) img { object-fit: contain; }
 .intro figure.tile { margin: 0; }
 .intro .tile { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; background: #161616; min-height: 0; }
 .intro .tile.f { grid-column: 1 / -1; }
