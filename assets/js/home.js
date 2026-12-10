@@ -30,7 +30,7 @@
     title: 'Home',
     notes: [
       'Thank you, Annie and Karthik, for making the time today. Let me give you a short overview of my background.',
-      'Plan: Intro (about 2 minutes), then the case studies: pick Case 1 or Case 2 with the tabs at the top. Keep the UOB slide (keep, maintain, build) for the end.',
+      'Plan: Intro (about 2 minutes), then the case studies: pick Case 1 or Case 2 with the tabs at the top. Close with keep, maintain, build for UOB TMRW (press N for the Q&A notes).',
       'Press → to start the Intro. Press N any time for the Q&A notes, and P to come back to these speaker notes.'
     ],
     next: 'Intro (press →)'
