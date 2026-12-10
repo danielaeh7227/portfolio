@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ang Eng Hoo, Daniel · Case studies</title>
-<meta name="claude:search" content="Two design case studies by Ang Eng Hoo, Daniel as 16:9 slides, each moving from context and role to what was done and the outcome: QQ Lenses &amp; Effects with CM Show at Tencent, and WeChat Pay Hong Kong and Malaysia. Night theme with large screenshots; N opens speaker notes.">
+<meta name="claude:search" content="Two design case studies by Ang Eng Hoo, Daniel as 16:9 slides: QQ Lenses &amp; Effects with CM Show at Tencent, and WeChat Pay Hong Kong and Malaysia with its AI work (chatbot, eKYC, merchant suggestions, AI design pipeline) and key outcomes, ending with what to keep, maintain and build for UOB TMRW. Night theme with large screenshots; N opens speaker notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
   .notes for what to say ([Gap to fill: …] marks a detail only you can add).
   Navigation, animation and the notes window come from showcase.js; styles from intro.css and cases.css.
 -->
-<body class="pf intro night cases" data-total="12">
+<body class="pf intro night cases" data-total="20">
 <div class="stage" id="stage">
 
 <section class="ps" data-id="qq" data-title="Case 1 · CM Show with QQ Lenses &amp; Effects" data-min="0.4" aria-label="Case 1 · CM Show with QQ Lenses &amp; Effects">
@@ -201,19 +201,19 @@
       <p class="label"><b>Case 2</b>Tencent FiT · 2021 – 2026</p>
       <div class="rule"></div>
       <h1>WeChat Pay Hong Kong &amp; Malaysia</h1>
-      <p class="lede">Product design and design operations for a cross-border e-wallet, under central-bank rules.</p>
+      <p class="lede">Product design and design operations for a cross-border e-wallet, under central-bank rules, with AI at the front, the back and inside the design team.</p>
     </div>
   </div>
   <div class="notes">
     <p>This is the case UOB asked for. Open with the business problem, not the screens.</p>
+    <p>They are detailed on outcomes: for every part, say what we did and the number it moved.</p>
   </div>
 </section>
 
 <section class="ps" data-id="wcp-s" data-title="Case 2 · The context" data-min="0.6" aria-label="Case 2 · The context">
   <div class="layer back">
-    <div class="wall g2">
-      <figure class="tile"><img src="assets/img/cases/wechat-pay/brand-poster.jpg" alt="WeChat Pay HK brand"><span>WeChat Pay HK brand</span></figure>
-      <figure class="tile"><img src="assets/img/cases/wechat-pay/brand-bus.jpg" alt="On the street"><span>On the street</span></figure>
+    <div class="wall g1">
+      <figure class="tile fit"><img src="assets/img/cases/wechat-pay/brand-before-after.jpg" alt="Before and after: from WeChat Pay to WeChat Pay HK"><span>Before and after: from WeChat Pay to WeChat Pay HK</span></figure>
     </div>
   </div>
   <div class="layer front">
@@ -236,8 +236,9 @@
 
 <section class="ps" data-id="wcp-t" data-title="Case 2 · My role" data-min="0.6" aria-label="Case 2 · My role">
   <div class="layer back">
-    <div class="wall g1">
+    <div class="wall g3">
       <figure class="tile"><img src="assets/img/intro/p09.jpg" alt="WeChat Pay HK e-wallet"><span>WeChat Pay HK e-wallet</span></figure>
+      <figure class="tile fit"><img src="assets/img/cases/wechat-pay/app-fps.jpg" alt="P2P transfer"><span>P2P transfer</span></figure>
     </div>
   </div>
   <div class="layer front">
@@ -258,10 +259,143 @@
   </div>
 </section>
 
-<section class="ps" data-id="wcp-a1" data-title="Case 2 · One trusted brand" data-min="0.7" aria-label="Case 2 · One trusted brand">
+<section class="ps" data-id="wcp-ai" data-title="Case 2 · Where AI came in" data-min="0.6" aria-label="Case 2 · Where AI came in">
+  <div class="layer back">
+
+  </div>
+  <div class="layer front">
+    <div class="col wide">
+      <p class="label"><b>Case 2</b>Where AI came in</p>
+      <div class="rule"></div>
+      <h2>AI in four places: in front of customers, behind the wallet, in the data and in the design team.</h2>
+      <div class="quad">
+        <div class="card"><p class="tag">Front</p><h3>Customer service chatbot</h3><p>General enquiries, answered in the app</p></div>
+        <div class="card"><p class="tag">Back</p><h3>eKYC with Tencent AI Lab</h3><p>ID card recognition: <b>87% → 95%</b> accuracy</p></div>
+        <div class="card"><p class="tag">Data</p><h3>Recommended merchants</h3><p>An entry-level, data-driven recommendation of where to pay</p></div>
+        <div class="card"><p class="tag">Design</p><h3>AI design realisation pipeline</h3><p><b>−35%</b> man-hours, moved into design thinking and concepts</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">
+    <p>WeChat Pay HK wasn&#x27;t an AI-first product, but we used AI in four places.</p>
+    <p>Front: a customer service chatbot for general enquiries. Back: eKYC identity card recognition with Tencent AI Lab. Data: an entry-level recommendation of payment merchants. Design: an AI-powered design realisation pipeline.</p>
+    <p>I&#x27;ll take each one with what it changed.</p>
+  </div>
+</section>
+
+<section class="ps" data-id="wcp-ai-chat" data-title="Case 2 · AI in front: the chatbot" data-min="0.5" aria-label="Case 2 · AI in front: the chatbot">
+  <div class="layer back">
+
+  </div>
+  <div class="layer front">
+    <div class="col wide">
+      <p class="label"><b>Case 2</b>AI in front · Customer service chatbot</p>
+      <div class="rule"></div>
+      <h2>A chatbot for the questions everyone asks.</h2>
+      <ul>
+        <li>Front-facing customer service chatbot for general enquiries</li>
+        <li>The routine questions answered by AI, with people for the rest</li>
+      </ul>
+    </div>
+  </div>
+  <div class="notes">
+    <p>On the front, we used a customer service chatbot for general enquiries.</p>
+    <p>[Gap to fill: what it handled (top enquiry types), how people reached a human, and one number, for example share of enquiries resolved without an agent or fewer contacts.]</p>
+    <p>Link to UOB: AI flags or answers, and a person takes over when it matters.</p>
+  </div>
+</section>
+
+<section class="ps" data-id="wcp-ai-ekyc" data-title="Case 2 · AI behind the wallet: eKYC" data-min="0.8" aria-label="Case 2 · AI behind the wallet: eKYC">
   <div class="layer back">
     <div class="wall g1">
-      <figure class="tile"><img src="assets/img/intro/p10.jpg" alt="Campaigns across the MTR, buses, malls and shops"><span>Campaigns across the MTR, buses, malls and shops</span></figure>
+      <figure class="tile fit"><img src="assets/img/cases/wechat-pay/app-ekyc.jpg" alt="eKYC: verify with your ID card and face"><span>eKYC: verify with your ID card and face</span></figure>
+    </div>
+  </div>
+  <div class="layer front">
+    <div class="col">
+      <p class="label"><b>Case 2</b>AI behind the wallet · eKYC with Tencent AI Lab</p>
+      <div class="rule"></div>
+      <h2>Better ID recognition, trained on our data.</h2>
+      <div class="stats grid2">
+        <div class="stat"><b>87%</b><span>ID card recognition accuracy before</span></div>
+        <div class="stat"><b>95%</b><span>after training the model with our data</span></div>
+      </div>
+      <ul>
+        <li>Worked with Tencent AI Lab on identity card recognition for eKYC</li>
+        <li>We supplied large volumes of data to train the model</li>
+        <li>Aim: fewer failed scans and a smoother start for new users</li>
+      </ul>
+    </div>
+  </div>
+  <div class="notes">
+    <p>At the back, we collaborated with Tencent AI Lab on eKYC identity card recognition.</p>
+    <p>We provided lots of data to train the model, and recognition accuracy went from 87% to 95%.</p>
+    <p>Why it matters: every failed scan is a customer who may give up on onboarding, or a case for manual review.</p>
+    <p>[Gap to fill: if you can, add what it did to onboarding completion or manual reviews.]</p>
+  </div>
+</section>
+
+<section class="ps" data-id="wcp-ai-merchants" data-title="Case 2 · AI in the data: recommended merchants" data-min="0.5" aria-label="Case 2 · AI in the data: recommended merchants">
+  <div class="layer back">
+    <div class="wall g2">
+      <figure class="tile fit"><img src="assets/img/cases/wechat-pay/app-offers.jpg" alt="Offers zone in the app"><span>Offers zone in the app</span></figure>
+      <figure class="tile fit"><img src="assets/img/cases/wechat-pay/app-cny.jpg" alt="Festive campaign in the app"><span>Festive campaign in the app</span></figure>
+    </div>
+  </div>
+  <div class="layer front">
+    <div class="col">
+      <p class="label"><b>Case 2</b>AI in the data · Recommended merchants</p>
+      <div class="rule"></div>
+      <h2>Data-driven suggestions of where to pay.</h2>
+      <ul>
+        <li>An entry-level, data-driven recommendation of payment merchants</li>
+        <li>A first, simple step towards personalisation</li>
+      </ul>
+    </div>
+  </div>
+  <div class="notes">
+    <p>We also did an entry-level, data-driven recommendation of payment merchants.</p>
+    <p>[Gap to fill: what data it used, and one result, for example click-through or transactions from recommended merchants.]</p>
+  </div>
+</section>
+
+<section class="ps" data-id="wcp-ai-design" data-title="Case 2 · AI in the design team" data-min="0.8" aria-label="Case 2 · AI in the design team">
+  <div class="layer back">
+    <div class="wall g3">
+      <figure class="tile"><img src="assets/img/cases/wechat-pay/genai-workflow-v2.jpg" alt="Stable Diffusion with ControlNet"><span>Stable Diffusion with ControlNet</span></figure>
+      <figure class="tile"><img src="assets/img/cases/wechat-pay/genai-variants.jpg" alt="Generated variants"><span>Generated variants</span></figure>
+      <figure class="tile"><img src="assets/img/cases/wechat-pay/mascot-library.jpg" alt="Mascot library"><span>Mascot library</span></figure>
+    </div>
+  </div>
+  <div class="layer front">
+    <div class="col">
+      <p class="label"><b>Case 2</b>AI in the design team · Design realisation pipeline</p>
+      <div class="rule"></div>
+      <h2>An AI design pipeline that gave time back to thinking.</h2>
+      <div class="stats grid2">
+        <div class="stat"><b>−35%</b><span>man-hours in design production</span></div>
+        <div class="stat"><b>Concepts</b><span>where the saved time went: design thinking and concept creation</span></div>
+      </div>
+      <ul>
+        <li>Stable Diffusion with ControlNet turned sketches and line art into finished illustrations</li>
+        <li>Built on the design system and mascot library, so output stayed on-brand</li>
+        <li>The AI generated options; designers chose, refined and checked them</li>
+      </ul>
+    </div>
+  </div>
+  <div class="notes">
+    <p>Inside the design team, I built an AI-powered design realisation pipeline: Stable Diffusion with ControlNet, turning sketches and line art into finished illustrations, auto-filling colour and applying consistent styles. One example is the visuals for cross-boundary services like ride-hailing.</p>
+    <p>It sat on top of the design system and our mascot library, so the output stayed on-brand. Designers stayed in control: the AI generated options, and designers chose, refined and checked them for brand and compliance.</p>
+    <p>It reduced man-hours by 35%, and we put that time into design thinking and concept creation.</p>
+  </div>
+</section>
+
+<section class="ps" data-id="wcp-a1" data-title="Case 2 · One trusted brand" data-min="0.7" aria-label="Case 2 · One trusted brand">
+  <div class="layer back">
+    <div class="wall g3">
+      <figure class="tile"><img src="assets/img/cases/wechat-pay/brand-applications.jpg" alt="Brand across QR stands, posters and the HKD wallet"><span>Brand across QR stands, posters and the HKD wallet</span></figure>
+      <figure class="tile"><img src="assets/img/cases/wechat-pay/bus-campaign.jpg" alt="Bus campaign"><span>Bus campaign</span></figure>
+      <figure class="tile"><img src="assets/img/cases/wechat-pay/campaign-cny.jpg" alt="Chinese New Year campaign"><span>Chinese New Year campaign</span></figure>
     </div>
   </div>
   <div class="layer front">
@@ -283,9 +417,10 @@
 
 <section class="ps" data-id="wcp-a2" data-title="Case 2 · Cross-boundary payments" data-min="0.8" aria-label="Case 2 · Cross-boundary payments">
   <div class="layer back">
-    <div class="wall g2">
+    <div class="wall g3">
       <figure class="tile"><img src="assets/img/cases/wechat-pay/mtr-pillar.jpg" alt="Site recce at an MTR pillar"><span>Site recce at an MTR pillar</span></figure>
-      <figure class="tile"><img src="assets/img/cases/wechat-pay/cross-border-poster.jpg" alt="Cross-boundary campaign"><span>Cross-boundary campaign</span></figure>
+      <figure class="tile"><img src="assets/img/cases/wechat-pay/cross-border-poster.jpg" alt="Pay in HKD in Shenzhen"><span>Pay in HKD in Shenzhen</span></figure>
+      <figure class="tile"><img src="assets/img/cases/wechat-pay/mtr-recce-detailing.jpg" alt="Recce and detailing"><span>Recce and detailing</span></figure>
     </div>
   </div>
   <div class="layer front">
@@ -293,8 +428,11 @@
       <p class="label"><b>Case 2</b>Cross-boundary payments</p>
       <div class="rule"></div>
       <h2>Designed for how people actually spend across the border.</h2>
+      <div class="stats grid2">
+        <div class="stat"><b>+240%</b><span>cross-boundary volume within a month</span></div>
+        <div class="stat"><b>Jan 2024</b><span>FiT Business Breakthrough Award</span></div>
+      </div>
       <ul>
-        <li>The Hong Kong to Mainland cross-boundary payment experience</li>
         <li>Site recces at MTR Lok Ma Chau, the station that connects straight to Shenzhen</li>
         <li>Each pillar planned around a real use: ride-hailing, supermarkets, Dianping and Pinduoduo</li>
       </ul>
@@ -303,35 +441,35 @@
   <div class="notes">
     <p>Second, cross-boundary payments. I designed the Hong Kong–Mainland cross-boundary payment experience.</p>
     <p>We designed for how people actually spend across the border. At MTR Lok Ma Chau, the station that connects straight to Shenzhen, we did site recces and planned each pillar around a real use case: ride-hailing, supermarkets, Dianping and Pinduoduo.</p>
+    <p>Within a month, volume went up 240%, and the work won the FiT Business Breakthrough Award in January 2024.</p>
     <p>[Gap to fill: one sentence on the main in-app friction you removed.]</p>
   </div>
 </section>
 
-<section class="ps" data-id="wcp-a3" data-title="Case 2 · A system, with AI in the workflow" data-min="0.8" aria-label="Case 2 · A system, with AI in the workflow">
+<section class="ps" data-id="wcp-a3" data-title="Case 2 · A system that scales" data-min="0.6" aria-label="Case 2 · A system that scales">
   <div class="layer back">
-    <div class="wall g3">
-      <figure class="tile"><img src="assets/img/cases/wechat-pay/genai-workflow-v2.jpg" alt="Stable Diffusion with ControlNet"><span>Stable Diffusion with ControlNet</span></figure>
-      <figure class="tile"><img src="assets/img/cases/wechat-pay/genai-variants.jpg" alt="Generated variants"><span>Generated variants</span></figure>
-      <figure class="tile"><img src="assets/img/intro/p11.jpg" alt="Design system"><span>Design system</span></figure>
+    <div class="wall g2v">
+      <figure class="tile"><img src="assets/img/cases/wechat-pay/design-system-kit.jpg" alt="UI kit"><span>UI kit</span></figure>
+      <figure class="tile"><img src="assets/img/cases/wechat-pay/design-system-flows.jpg" alt="Flows before and after"><span>Flows before and after</span></figure>
     </div>
   </div>
   <div class="layer front">
     <div class="col">
       <p class="label"><b>Case 2</b>A system that scales</p>
       <div class="rule"></div>
-      <h2>A design system, with generative AI on top.</h2>
+      <h2>One design system for every product and campaign.</h2>
+      <div class="stats grid2">
+        <div class="stat"><b>−25%</b><span>design-to-coding time</span></div>
+      </div>
       <ul>
-        <li>Principles, a UI grid, components, service templates, motion and campaign standards</li>
-        <li>Stable Diffusion with ControlNet turned sketches into finished, on-brand illustrations</li>
-        <li>The AI generated options; designers chose, refined and checked them for brand and compliance</li>
+        <li>Principles, a UI grid, components, service templates and motion</li>
+        <li>Design standards for campaigns, so every team ships on-brand</li>
       </ul>
     </div>
   </div>
   <div class="notes">
     <p>Third, a system that scales. We built the WeChat Pay HK design system: principles, a UI grid, components, service templates and motion, plus design standards for campaigns.</p>
-    <p>WeChat Pay HK wasn&#x27;t an AI-driven product, but we did bring generative AI into how we designed it. As the volume of campaigns grew, I added Stable Diffusion with ControlNet to our design workflow: turning sketches and line art into finished illustrations, auto-filling colour, and applying consistent styles. One example is the visuals for cross-boundary services like ride-hailing.</p>
-    <p>It sat on top of the design system and our mascot library, so the output stayed on-brand. Designers stayed in control: the AI generated options, and designers chose, refined and checked them for brand and compliance.</p>
-    <p>[Gap to fill: confirm when you introduced it, and whether any time saving is part of the 35%.]</p>
+    <p>Design-to-coding time dropped by about 25%.</p>
   </div>
 </section>
 
@@ -356,30 +494,28 @@
   </div>
 </section>
 
-<section class="ps" data-id="wcp-r" data-title="Case 2 · The outcome" data-min="0.6" aria-label="Case 2 · The outcome">
+<section class="ps" data-id="wcp-r" data-title="Case 2 · Key outcomes" data-min="0.8" aria-label="Case 2 · Key outcomes">
   <div class="layer back">
-    <div class="wall g2">
-      <figure class="tile"><img src="assets/img/cases/wechat-pay/cross-border-poster.jpg" alt="Cross-boundary campaign"><span>Cross-boundary campaign</span></figure>
-      <figure class="tile"><img src="assets/img/cases/wechat-pay/app-screens.jpg" alt="WeChat Pay HK app"><span>WeChat Pay HK app</span></figure>
-    </div>
+
   </div>
   <div class="layer front">
-    <div class="col">
-      <p class="label"><b>Case 2</b>The outcome</p>
+    <div class="col wide">
+      <p class="label"><b>Case 2</b>Key outcomes</p>
       <div class="rule"></div>
-      <h2>Growth, recognition and a faster team.</h2>
-      <div class="stats grid2">
+      <h2>Key outcomes.</h2>
+      <div class="stats grid3">
+        <div class="stat"><b>87% → 95%</b><span>eKYC ID recognition accuracy, with Tencent AI Lab</span></div>
+        <div class="stat"><b>−35%</b><span>man-hours in design production, through the AI pipeline</span></div>
         <div class="stat"><b>+240%</b><span>cross-boundary volume within a month</span></div>
+        <div class="stat"><b>−25%</b><span>design-to-coding time, through the design system</span></div>
         <div class="stat"><b>Jan 2024</b><span>FiT Business Breakthrough Award</span></div>
-        <div class="stat"><b>−25%</b><span>design-to-coding time</span></div>
-        <div class="stat"><b>~35%</b><span>more efficient campaign operations</span></div>
+        <div class="stat"><b>1M+</b><span>monthly active users</span></div>
       </div>
     </div>
   </div>
   <div class="notes">
-    <p>Within a month, cross-boundary volume went up 240%, and the work won the FiT Business Breakthrough Award in January 2024.</p>
-    <p>Design-to-coding time dropped by about 25%, and campaign operations became around 35% more efficient.</p>
-    <p>The wallet grew to over a million monthly active users.</p>
+    <p>Six numbers to land: eKYC accuracy 87% to 95%. Man-hours down 35% with the AI design pipeline. Cross-boundary volume up 240% in a month. Design-to-coding time down 25%. The FiT Business Breakthrough Award in January 2024. Over a million monthly users.</p>
+    <p>If they push on any one, say what we did, how we measured it and what I would do differently.</p>
   </div>
 </section>
 
@@ -392,11 +528,37 @@
       <p class="label"><b>Case 2</b>What I took from it</p>
       <div class="rule"></div>
       <h2 class="big">In financial products, brand isn’t decoration.</h2>
-      <p class="lede">Consistency is what makes people feel safe, and that’s what makes them try a product and keep using it.</p>
+      <p class="lede">Consistency is what makes people feel safe. AI earns its place when it removes friction people can feel, and people stay in control.</p>
     </div>
   </div>
   <div class="notes">
     <p>In financial products, brand isn&#x27;t decoration. Consistency is what makes people feel safe, and that&#x27;s what makes them try a product and keep using it.</p>
+    <p>And AI earns its place when it removes friction people can feel: a scan that works first time, an answer without waiting, a designer with more time to think.</p>
+  </div>
+</section>
+
+<section class="ps" data-id="uob" data-title="For UOB TMRW · Keep, maintain, build" data-min="1.2" aria-label="For UOB TMRW · Keep, maintain, build">
+  <div class="layer back">
+
+  </div>
+  <div class="layer front">
+    <div class="col wide">
+      <p class="label"><b>For UOB TMRW</b>What to keep, maintain and build</p>
+      <div class="rule"></div>
+      <h2>What I would keep, maintain and build.</h2>
+      <div class="tri">
+        <div class="card"><p class="tag">Keep · from the past</p><h3>What customers already trust</h3><p>A highly rated app (about 4.8 on the App Store) and banking that feels simple. Protect what people value before changing anything.</p></div>
+        <div class="card"><p class="tag">Maintain · at present</p><h3>Consistency and control across five markets</h3><p>One design system with market settings for language, payment rails and regulation. Compliance as a design partner. Journeys measured by completion, contact rate and satisfaction.</p></div>
+        <div class="card"><p class="tag">Build · for the future</p><h3>An AI-native TMRW, with people in charge</h3><p>AI in front (an assistant that hands over to a person), behind (recognition and checks trained on real data), in the data (useful, explainable suggestions) and in the design team (more time for thinking).</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">
+    <p>The headhunter&#x27;s frame: what to keep from the past, what to maintain at present, what to do for the future.</p>
+    <p>Keep: what customers already trust. TMRW is highly rated (about 4.8 from roughly 165,000 App Store reviews). Respect that first; change only what the data says hurts.</p>
+    <p>Maintain: consistency and control across five markets. One design system with market-level settings, compliance in the room early, and a CX scorecard per journey.</p>
+    <p>Build: an AI-native TMRW with human oversight. The same four places I used AI at WeChat Pay: front (assistant with handover), back (recognition and checks, trained with real data, like eKYC 87% to 95%), data (simple, explainable recommendations) and design (an AI pipeline that frees time, like the 35%). Agentic features with levels of delegation: suggest, confirm, act within limits.</p>
+    <p>Then ask: which of these matters most to you in the next 12 months?</p>
   </div>
 </section>
 
