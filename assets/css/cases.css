@@ -35,12 +35,28 @@
 
 /* Case tabs: pick Case 1 or Case 2; arrows then stay inside that case */
 .casetabs { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 12; display: flex; gap: 4px; padding: 4px;
-  background: rgba(17,17,17,.9); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); }
+  background: rgba(17,17,17,.28); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  opacity: .55; transition: opacity .3s, background .3s; }
+/* Translucent while you browse; solid again when you reach for it */
+.casetabs:hover, .casetabs:focus-within { opacity: 1; background: rgba(17,17,17,.88); }
 .casetabs button { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border: 0; background: none; cursor: pointer;
   color: #9a9a9a; font: 400 14px/1 var(--sans); }
 .casetabs button b { font: 400 15px/1 "Bodoni MT", "Bodoni Moda", serif; letter-spacing: .08em; color: #c8c8c8; }
 .casetabs button:hover { color: #e8e8e8; }
-.casetabs button[aria-selected="true"] { background: #f2f2f2; color: #111; }
+.casetabs button[aria-selected="true"] { background: rgba(242,242,242,.92); color: #111; }
 .casetabs button[aria-selected="true"] b { color: #111; }
 .casetabs button:focus-visible { outline: 2px solid #ff3b30; outline-offset: 2px; }
 @media (max-width: 640px) { .casetabs button { padding: 0 10px; font-size: 12px; } .casetabs button b { display: none; } }
+
+/* A tile that arrives after the rest of the slide (Case 1 cover: Lenses first, then CM Show) */
+.cases .ps .tile.later { opacity: 0; transform: translate3d(0, 48px, 0); transition: opacity .6s ease, transform .9s cubic-bezier(.16,1,.3,1); }
+.cases .ps.on .tile.later { opacity: 1; transform: none; transition-delay: 1.1s; }
+@media (prefers-reduced-motion: reduce) { .cases .ps .tile.later { transform: none; } .cases .ps.on .tile.later { transition-delay: .4s; } }
+/* Crop focus */
+.cases .tile.left img { object-position: 12% 50%; }
+/* One stat per row, number beside its label, for a narrow text column */
+.cases .stats.rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 8px 0 0; }
+.cases .stats.rows .stat { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: baseline; gap: 20px; }
+.cases .stats.rows .stat b { font-size: 56px; white-space: nowrap; }
+.cases .stats.rows .stat span { max-width: none; font-size: 19px; }
+.cases .tile.fit.dark { background: #0d0d0d; }

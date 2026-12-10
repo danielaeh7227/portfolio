@@ -41,7 +41,7 @@ window.DA_QA = [
       { q: 'Recommended merchants: what was it?', a: 'An entry-level, data-driven recommendation of payment merchants, a first step towards personalisation. [What data, one result.]' },
       { q: '−35% man-hours: where did the time go?', a: 'The AI design realisation pipeline (Stable Diffusion with ControlNet on the design system and mascot library) reduced man-hours by 35%. We put that time into design thinking and concept creation. Designers stayed in control: AI generated options, designers chose, refined and checked them.' },
       { q: '+240% cross-boundary volume: what drove it?', a: 'The Hong Kong–Mainland cross-boundary payment experience and the campaign planned around real use cases at MTR Lok Ma Chau: ride-hailing, supermarkets, Dianping and Pinduoduo. Within a month volume went up 240%; FiT Business Breakthrough Award, January 2024. [The main in-app friction you removed.]' },
-      { q: 'QQ: what were the results?', a: 'PCG Technology Breakthrough Award for generative AI in social entertainment (April 2021). CM Show peaked at about 20 million monthly users; the pipeline sped up asset production and shortened update cycles. [One Lenses usage figure if you can share it.]' }
+      { q: 'QQ: what were the results?', a: 'PCG Technology Breakthrough Award for generative AI in social entertainment (April 2021). CM Show peaked at about 20 million monthly users. A team of 30+ across Shenzhen, Shanghai and Seoul delivered over 1,100 digital assets, and selling custom items brought in about ¥1.1M a month on average. The pipeline sped up asset production and shortened update cycles. [One Lenses usage figure if you can share it.]' }
     ]
   },
   {
