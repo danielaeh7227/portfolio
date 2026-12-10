@@ -76,15 +76,25 @@ window.DA_QA = [
 ];
 
 // Draw the Q&A into a container (used by the notes window and the in-page fallback panel)
+// Point form: each note or answer is split into one bullet per sentence.
+window.DA_split = t => String(t).split(/(?<=[.!?])\s+(?=[A-Z0-9\[“"(£$€+−-])|\s+·\s+|;\s+(?![^\[]*\])/).map(x => x.trim()).filter(Boolean);
+window.DA_points = (texts, cls) => {
+  const ul = document.createElement('ul'); ul.className = 'pts' + (cls ? ' ' + cls : '');
+  [].concat(texts).forEach(t => window.DA_split(t).forEach(x => {
+    const li = document.createElement('li'); li.textContent = x.replace(/\.$/, ''); ul.append(li);
+  }));
+  return ul;
+};
+
 window.DA_renderQA = box => {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const out = [];
   window.DA_QA.forEach(sec => {
     out.push(el('h2', 'qa-h', sec.h));
-    if (sec.tip) out.push(el('p', 'qa-tip', sec.tip));
+    if (sec.tip) out.push(window.DA_points(sec.tip, 'qa-tip'));
     sec.items.forEach(it => {
       const d = el('div', 'qa-item');
-      d.append(el('p', 'qa-q', it.q), el('p', 'qa-a', it.a));
+      d.append(el('p', 'qa-q', it.q), window.DA_points(it.a, 'qa-a'));
       out.push(d);
     });
   });

@@ -56,7 +56,7 @@
     document.getElementById('oT').textContent = m === 'qa' ? 'Q&A notes' : 'Speaker notes · Home';
     document.getElementById('oL').textContent = m === 'qa' ? 'P for speaker notes · Esc to close' : 'N for Q&A · Esc to close';
     if (m === 'qa' && window.DA_renderQA) window.DA_renderQA(body);
-    else body.replaceChildren(...HOME.notes.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+    else body.replaceChildren(window.DA_points(HOME.notes));
     ovl.classList.add('on');
   };
   const open = m => {

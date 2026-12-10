@@ -60,3 +60,9 @@
 .ovl .qa-tip { color: #a9a9ad; font-size: 14px; }
 .ovl .qa-q { color: #ff8a80; font-weight: 600; margin: 0 0 2px; }
 .ovl .qa-a { margin: 0 0 12px; }
+
+/* Point form in the notes panel */
+.ovl .pts { margin: 0 0 12px; padding-left: 1.1em; }
+.ovl .pts li { font-size: 16px; line-height: 1.45; margin: 0 0 6px; }
+.ovl .pts li::marker { opacity: .5; }
+.ovl .pts.qa-tip li { font-size: 14px; opacity: .7; }

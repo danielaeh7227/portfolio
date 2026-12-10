@@ -20,9 +20,7 @@
     $('min').textContent = `about ${fmt(m.min)} min`;
     $('left').textContent = `${fmt(m.left)} min left`;
     $('next').textContent = m.next || (m.home ? 'Pick Portfolio, Intro or Case studies' : 'End of this section');
-    $('notes').replaceChildren(...(m.notes.length ? m.notes : ['No notes for this page.']).map(t => {
-      const p = document.createElement('p'); p.textContent = t; return p;
-    }));
+    $('notes').replaceChildren(window.DA_points(m.notes.length ? m.notes : ['No notes for this page.']));
     document.title = `${m.i + 1}. ${m.title} · Speaker notes`;
   };
 

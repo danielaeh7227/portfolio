@@ -31,3 +31,10 @@ body.presenter { background: #111214; color: #f1f1f1; display: grid; grid-templa
 .qa .qa-item { margin: 0 0 16px; max-width: 70ch; }
 .qa .qa-q { font: 600 18px/1.4 var(--sans) !important; color: #ff8a80; margin: 0 0 4px !important; }
 .qa .qa-a { font-size: clamp(17px, 2.2vw, 20px) !important; line-height: 1.5; margin: 0 !important; }
+
+/* Point form */
+.pts { margin: 0 0 16px; padding: 0 0 0 1.1em; max-width: 60ch; }
+.pts li { font-size: clamp(19px, 2.6vw, 24px); line-height: 1.4; margin: 0 0 10px; padding-left: 4px; }
+.pts li::marker { color: currentColor; opacity: .45; }
+.qa .pts.qa-a li { font-size: clamp(17px, 2.2vw, 20px); margin-bottom: 6px; }
+.qa .pts.qa-tip li { font-size: 15px; opacity: .7; }

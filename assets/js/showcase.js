@@ -137,7 +137,7 @@
     document.getElementById('oT').textContent = `${m.i + 1}. ${m.title} · about ${m.min} min`;
     document.getElementById('oL').textContent = `${Math.round(m.left * 10) / 10} min left`;
     const box = document.getElementById('oN');
-    box.replaceChildren(...(m.notes.length ? m.notes : ['No notes for this page.']).map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+    box.replaceChildren(window.DA_points(m.notes.length ? m.notes : ['No notes for this page.']));
   }
 
   // P opens the speaker notes window; N switches it to the Q&A notes.
