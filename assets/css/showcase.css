@@ -1,4 +1,4 @@
-/* Portfolio: the Keynote pages, rebuilt as layered components.
+/* Showcases: the Keynote pages, rebuilt as two animated layers.
    Stage is the Keynote's 1920 x 1080 frame, scaled to fit the window. */
 html, body { height: 100%; }
 body.pf { margin: 0; overflow: hidden; background: #111; }
@@ -12,42 +12,43 @@ body.pf { margin: 0; overflow: hidden; background: #111; }
 .ps.out { z-index: 1; }
 .ps .notes { display: none; }
 
-/* Components: the outer box takes the parallax, the inner .in takes the in/out animation */
-.c, .bg { position: absolute; will-change: transform;
-  transform: translate3d(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px), 0);
-  transition: transform .9s cubic-bezier(.2,.7,.2,1); }
-.c { left: calc(var(--x) * 1px); top: calc(var(--y) * 1px); }
-.pic, .box, .rule { width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); }
-.pic img, .box i, .rule i { display: block; width: 100%; height: 100%; }
-.bg { inset: 0; --d: 0; overflow: hidden; }
-.bg img { width: 100%; height: 100%; object-fit: cover; }
+/* Two layers per page.
+   .back holds the page background and the pictures; .front holds the text, label boxes and rules.
+   Each layer animates in and out as a whole, and .front floats over .back with the pointer (parallax). */
+.layer { position: absolute; inset: 0; will-change: transform, opacity; }
+.layer.back { --d: 0; }
+.layer.front { --d: 1;
+  translate: calc(var(--mx) * 1px) calc(var(--my) * 1px);
+  transition: translate .9s cubic-bezier(.2,.7,.2,1); }
+.c { position: absolute; left: calc(var(--x) * 1px); top: calc(var(--y) * 1px); }
+.pic, .box, .rule { display: block; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* Text, set like the Keynote: Bodoni MT with its tracking, line breaks kept.
    Bodoni Moda (loaded from Google Fonts) stands in where Bodoni MT isn't installed. */
 .txt { font-family: "Bodoni MT", "Bodoni Moda", "Bodoni 72", Didot, serif; font-weight: 400; white-space: pre;
   font-optical-sizing: auto;
   font-size: calc(var(--fs) * 1px); line-height: calc(var(--lh) * 1px); }
-/* Each line is a table so it shrinks to its text; portfolio.js then sets its spacing
+/* Each line is a table so it shrinks to its text; showcase.js then sets its spacing
    so it is exactly as wide as the same line in the Keynote, whatever font the browser has. */
 .txt .l { display: table; letter-spacing: calc(var(--ls) * 1px); }
 .txt b { font-weight: 700; }
-.txt a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* Links keep the Keynote's own underline (a rule in the front layer), so no second one here */
+.txt a { color: inherit; text-decoration: none; }
 
-/* Animate in: each component rises and fades in after the one before it */
-.in { opacity: 0; transform: translate3d(calc(var(--dir) * var(--d) * 90px), 28px, 0) scale(.985);
-  transition: opacity .7s ease, transform 1.1s cubic-bezier(.16,1,.3,1);
-  transition-delay: calc(var(--o, 0) * 60ms + 180ms); }
-.bg .in { transform: scale(1.06); transition: opacity .8s ease, transform 2.2s cubic-bezier(.16,1,.3,1); transition-delay: 0s; }
-.rule .in { transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.65,0,.35,1); transition-delay: calc(var(--o, 0) * 60ms + 300ms); opacity: 1; }
-.box .in { transform: scaleX(.6); transform-origin: left; }
-.ps.on .in { opacity: 1; transform: none; }
+/* Animate in: pictures first, then the text layer slides over them */
+.layer.back { opacity: 0; transform: translate3d(calc(var(--dir) * 60px), 0, 0) scale(1.04);
+  transition: opacity .8s ease, transform 1.4s cubic-bezier(.16,1,.3,1); transition-delay: .05s; }
+.layer.front { opacity: 0; transform: translate3d(calc(var(--dir) * 140px), 18px, 0);
+  transition: opacity .7s ease, transform 1.1s cubic-bezier(.16,1,.3,1), translate .9s cubic-bezier(.2,.7,.2,1);
+  transition-delay: .45s, .45s, 0s; }
+.ps.on .layer { opacity: 1; transform: none; }
 
-/* Animate out: quicker, drifting the other way */
-.ps.out .in { opacity: 0; transform: translate3d(calc(var(--dir) * var(--d) * -70px), -18px, 0);
-  transition-duration: .45s, .6s; transition-timing-function: ease, cubic-bezier(.4,0,.6,1);
-  transition-delay: calc(var(--o, 0) * 18ms); }
-.ps.out .bg .in { opacity: 1; transform: none; transition: none; } /* stays put under the incoming page */
-.ps.out .rule .in { transform: scaleX(0); transform-origin: right; }
+/* Animate out: text leaves first, then the pictures, both drifting the other way */
+.ps.out .layer.front { opacity: 0; transform: translate3d(calc(var(--dir) * -120px), -12px, 0);
+  transition-duration: .35s, .5s, .9s; transition-timing-function: ease, cubic-bezier(.4,0,.6,1), ease; transition-delay: 0s; }
+.ps.out .layer.back { opacity: 0; transform: translate3d(calc(var(--dir) * -60px), 0, 0) scale(1.02);
+  transition-duration: .6s, .8s; transition-timing-function: ease, cubic-bezier(.4,0,.6,1); transition-delay: .35s; }
 
 /* Controls (same as before) */
 .ctrl { position: fixed; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 2px; background: rgba(17,17,17,.88); color: #fff; padding: 4px; font: 400 13px var(--serif); letter-spacing: .12em; opacity: 0; transition: opacity .3s; z-index: 10; }
@@ -55,7 +56,6 @@ body.pf { margin: 0; overflow: hidden; background: #111; }
 .ctrl button, .ctrl a { min-width: 40px; height: 40px; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; display: inline-grid; place-items: center; text-decoration: none; padding: 0 10px; }
 .ctrl button:hover, .ctrl a:hover { background: rgba(255,255,255,.14); }
 .ctrl .count { padding: 0 8px; font-variant-numeric: tabular-nums; }
-.bar { position: fixed; left: 0; bottom: 0; height: 2px; background: var(--red); transition: width .3s; z-index: 10; }
 
 /* In-page notes, used when a pop-up window is blocked */
 .ovl { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(900px, calc(100vw - 32px)); max-height: 46vh; overflow: auto; background: rgba(17,17,17,.96); color: #f1f1f1; border: 1px solid rgba(255,255,255,.14); padding: 18px 22px; z-index: 20; display: none; font-family: var(--sans); }
@@ -64,6 +64,6 @@ body.pf { margin: 0; overflow: hidden; background: #111; }
 .ovl p { font-size: 17px; margin: 0 0 10px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .c, .bg, .in { transition: none !important; transform: none !important; }
+  .layer { transition: none !important; transform: none !important; translate: none !important; }
   .ps.out { visibility: hidden; }
 }

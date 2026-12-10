@@ -1,4 +1,4 @@
-# Page names, timing and speaker notes for portfolio.html.
+# Page names, timing and speaker notes for showcase.html.
 # One entry per Keynote page, in order: (id, title, minutes, [notes...])
 META = [
  ("cover", "Cover", 0.5, [

@@ -1,25 +1,25 @@
-# Ang Eng Hoo, Daniel · Portfolio review
+# Ang Eng Hoo, Daniel · Showcases
 
 A portfolio shopfront that works like a project review site: a home page with tabs of cards, each linking straight into the portfolio, and a speaker notes window for presenting.
 
 - **Home** (`index.html`): hero card with a career timeline, then tabs for About, Case studies and For UOB. Links open the portfolio at a specific page.
-- **Portfolio** (`portfolio.html`): the 50 pages of `danielang_designportfolio_2026.key`, rebuilt for the web. Every picture, rule, box and text block sits where it does in the Keynote and animates in and out on its own, with parallax as the pointer moves. Motion switches off for people who ask their system for reduced motion.
+- **Showcases** (`showcase.html`): the 50 pages of `danielang_designportfolio_2026.key`, rebuilt for the web. Each page has two layers: the background and pictures behind, the text, label boxes and rules in front. The layers animate in and out one after the other, and the front layer floats over the pictures as the pointer moves (parallax). Motion switches off for people who ask their system for reduced motion.
 - **Speaker notes** (`notes.html`): press **N** in the portfolio to open it in its own window. It follows the page you are on and shows the notes, suggested time, minutes left, the next page and an elapsed timer. Its arrow keys and buttons move the portfolio too.
-- `deck.html` now forwards to the portfolio, so old links such as `deck.html#wcp` still land on the right page.
+- `deck.html` and `portfolio.html` forward to `showcase.html`, so old links such as `deck.html#wcp` still land on the right page.
 
 ## Presenting
 
-1. Open `portfolio.html` (or click **Portfolio** on the home page).
+1. Open `showcase.html` (or click **Portfolio** on the home page).
 2. Press **N**. Drag the notes window to your laptop screen and put the portfolio on the shared screen.
 3. Move with **→ / Space** and **←** (or the scroll wheel), from either window. **Home** and **End** jump to the first and last page. **Esc** goes back to the home page.
 
 If the browser blocks pop-ups, **N** shows the notes in a panel at the bottom instead. Allow pop-ups for the site to get the separate window.
 
-Link to any page with its name or number: `portfolio.html#wcp`, `portfolio.html#cmshow`, `portfolio.html#5`. The names are listed in `tools/meta.py`.
+Link to any page with its name or number: `showcase.html#wcp`, `showcase.html#cmshow`, `showcase.html#5`. The names are listed in `tools/meta.py`.
 
 ## How the portfolio is built
 
-The Keynote was exported to PDF, then split into layers: a background per page, one transparent image per picture (`assets/img/pf/NN/`), and the text, rules and boxes with their positions (`tools/pages.json`). `tools/build_portfolio.py` turns that, plus the titles, timings and speaker notes in `tools/meta.py`, into `portfolio.html`.
+The Keynote was exported to PDF, then split into layers: a background per page, one transparent image per picture (`assets/img/pf/NN/`), and the text, rules and boxes with their positions (`tools/pages.json`). `tools/build_showcase.py` turns that, plus the titles, timings and speaker notes in `tools/meta.py`, into `showcase.html`.
 
 Text is real text, not pictures, set in Bodoni MT like the Keynote (Bodoni Moda from Google Fonts where Bodoni MT isn't installed). The browser fits each line to the width it has in the Keynote, so line breaks match.
 
@@ -30,18 +30,19 @@ The text, line breaks and label box widths come from a PDF exported on a Mac tha
 ```
 portfolio/
 ├── index.html              Home: hero, tabs, cards
-├── portfolio.html          The Keynote pages (generated)
-├── deck.html               Forwards old deck links to the portfolio
+├── showcase.html           The Keynote pages (generated)
+├── portfolio.html          Forwards to showcase.html
+├── deck.html               Forwards old deck links to showcase.html
 ├── notes.html              Speaker notes window
 ├── assets/
 │   ├── css/
 │   │   ├── base.css        Shared colours, type, buttons
 │   │   ├── home.css        Home page
-│   │   ├── portfolio.css   Page layers, animation, parallax, controls
+│   │   ├── showcase.css    Page layers, animation, parallax, controls
 │   │   └── notes.css       Speaker notes window
 │   ├── js/
 │   │   ├── home.js         Home tabs
-│   │   ├── portfolio.js    Navigation, transitions, parallax, notes link
+│   │   ├── showcase.js     Navigation, transitions, parallax, notes link
 │   │   └── notes.js        Notes window
 │   └── img/
 │       ├── brand/          Cement cover
@@ -55,15 +56,15 @@ portfolio/
 
 ## Editing
 
-| To change | Edit, then run `python3 tools/build_portfolio.py` |
+| To change | Edit, then run `python3 tools/build_showcase.py` |
 | --- | --- |
 | Speaker notes, page titles, minutes, link names | `tools/meta.py` |
 | Text on a page | that page in `tools/pages.json` (`text` → `lines`) |
 | Home cards and tabs | `index.html` (no build needed) |
 | Colours and type | `assets/css/base.css` (no build needed) |
-| Animation and parallax | `assets/css/portfolio.css` (no build needed) |
+| Animation and parallax | `assets/css/showcase.css` (no build needed) |
 
-In `portfolio.html` each component carries its own settings: `--d` is its parallax depth (bigger moves more) and `--o` is its place in the animation order.
+In `showcase.html` each page is a `<section class="ps">` with `<div class="layer back">` and `<div class="layer front">`. Timing and distance of the layer animation are in `assets/css/showcase.css`.
 
 ## Run locally
 

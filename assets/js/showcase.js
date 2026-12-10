@@ -1,4 +1,4 @@
-// Portfolio: page navigation, in/out animation, parallax and the speaker notes window.
+// Showcases: page navigation, two-layer in/out animation, parallax and the speaker notes window.
 // Keys: → / Space / PageDown next · ← / PageUp previous · Home / End · N notes · Esc home
 {
   const stage = document.getElementById('stage');
@@ -91,7 +91,6 @@
     const enter = () => requestAnimationFrame(() => cur.classList.add('on'));
     if (old && !still.matches) setTimeout(enter, 220); else enter();
     document.getElementById('count').textContent = `${i + 1} / ${total}`;
-    document.getElementById('bar').style.width = `${((i + 1) / total) * 100}%`;
     if (push !== false) history.replaceState(null, '', '#' + (cur.dataset.id || i + 1));
     send();
   };
