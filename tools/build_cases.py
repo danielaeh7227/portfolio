@@ -167,7 +167,7 @@ S.append(slide('wcp-ai','Case 2 · Where AI came in','0.8','<b>Case 2</b>Where A
 S.append(slide('wcp-r','Case 2 · Key outcomes','0.9','<b>Case 2</b>Key outcomes',None,
  '<h2>Key outcomes.</h2>',
  stats([('1.3M+','monthly active users'),('87→95%','eKYC ID recognition accuracy, with Tencent AI Lab'),('−35%','man-hours in design production, through the AI pipeline'),('−25%','design-to-coding time, through the design system'),('+240%','cross-boundary volume within a month'),('SVF exit','Malaysia licence exit, completed successfully with Bank Negara Malaysia')]),
- [(W+'mtr-pillar.jpg','Cross-boundary campaign on an MTR pillar','top')],'g1',
+ [(W+'ooh/mall.jpg','WeChat Pay HK campaign · Mall','nocap'),(W+'ooh/dianping.jpg','WeChat Pay HK campaign · Dianping','nocap'),(W+'ooh/atrium.jpg','WeChat Pay HK campaign · Atrium','nocap'),(W+'ooh/flyer.jpg','WeChat Pay HK campaign · Flyer','nocap'),(W+'ooh/street.jpg','WeChat Pay HK campaign · Street','nocap'),(W+'ooh/bus.jpg','WeChat Pay HK campaign · Bus','nocap'),(W+'ooh/market.jpg','WeChat Pay HK campaign · Supermarket','nocap'),(W+'ooh/train.jpg','WeChat Pay HK campaign · MTR train','nocap'),(W+'ooh/station.jpg','WeChat Pay HK campaign · MTR station','nocap')],'g9',
  ["Six numbers to land.", "Over 1.3 million monthly active users. The eKYC accuracy went from 87% to 95%. Man-hours down 35% with the AI design pipeline. Design-to-coding time down 25%. Cross-boundary volume up 240% in a month. And the WeChat Pay Malaysia SVF exit, completed successfully.",
   "On Malaysia: at the end of 2023 I led the design and communications taskforce for WeChat Pay Malaysia's SVF licence exit.",
   "We worked with compliance, legal and Bank Negara Malaysia so that what we told users, and when, matched exactly what the regulator expected. Coming from design and technology, that gave me a real respect for working with regulators.",
@@ -178,7 +178,7 @@ head=tpl[:tpl.index('<body')]
 head=head.replace('<title>Ang Eng Hoo, Daniel · Intro</title>','<title>Ang Eng Hoo, Daniel · Case studies</title>')
 import re
 head=re.sub(r'<meta name="claude:search" content="[^"]*">','<meta name="claude:search" content="Two design case studies by Ang Eng Hoo, Daniel as 16:9 slides, each moving from context and role to what was done and the outcome: QQ Lenses &amp; Effects with CM Show at Tencent, and WeChat Pay Hong Kong and Malaysia. Night theme with large screenshots; N opens speaker notes.">',head)
-head=head.replace('<link rel="stylesheet" href="assets/css/intro.css?v=1211l">','<link rel="stylesheet" href="assets/css/intro.css?v=1211l">\n<link rel="stylesheet" href="assets/css/cases.css?v=1211l">')
+head=head.replace('<link rel="stylesheet" href="assets/css/intro.css?v=1211m">','<link rel="stylesheet" href="assets/css/intro.css?v=1211m">\n<link rel="stylesheet" href="assets/css/cases.css?v=1211m">')
 head=re.sub(r'<!--\n  Intro slides.*?-->','''<!--
   Case studies: context, role, what was done, outcome and lesson, written from the speaker notes.
   Each <section class="ps"> is one slide: .layer.back for the pictures, .layer.front for the text,

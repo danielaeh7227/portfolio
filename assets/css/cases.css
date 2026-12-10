@@ -82,3 +82,6 @@
 /* One size for every result label */
 .cases .stat span, .cases .stats.rows .stat span, .cases .stats.grid3 .stat span { font-size: 19px; line-height: 1.45; }
 .cases .tile.top img { object-position: 50% 0; }
+/* Nine campaign photos in a 3 x 3 grid (Case 2, Key outcomes) */
+.cases .wall.g9 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.cases .tile.nocap span { display: none; }
