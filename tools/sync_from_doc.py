@@ -31,7 +31,7 @@ assert len(c1) == 7 and len(c2) == 10, (len(c1), len(c2))
 notes = {sid: [sent(b) for b in bl] for sid, (_, bl) in list(zip(qq, c1)) + list(zip(wcp, c2))}
 open('tools/notes_casual.py', 'w').write('# Speaker notes for the case studies, synced from the Speaker Notes doc. Edit, then run tools/build_cases.py.\nNOTES = ' + json.dumps(notes, ensure_ascii=False, indent=1) + '\n')
 # 3. Q&A
-names = [('What to keep', 'From UOB’s point of view: keep, maintain, build'), ('About you', None), ('Detail on the outcomes', None),
+names = [('My design vision', None), ('What to keep', 'From UOB’s point of view: keep, maintain, build'), ('About you', None), ('Detail on the outcomes', None),
          ('Annie', None), ('Karthik', None), ('Questions to ask', 'Questions to ask them')]
 qa = []
 for key, title in names:

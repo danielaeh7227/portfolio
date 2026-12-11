@@ -3,6 +3,40 @@
 // Text in [square brackets] is a detail only you can fill.
 window.DA_QA = [
  {
+  "h": "My design vision",
+  "items": [
+   {
+    "q": "What is your design vision?",
+    "a": "My design vision is simple: help people recognise, trust and act. People should recognise the brand wherever they meet it. They should trust it enough to use it, especially when money, data or something personal is involved. And they should be able to act without friction."
+   },
+   {
+    "q": "What is your vision at a strategic level?",
+    "a": "Strategically, I see design as how a company turns trust into growth. I focus on four things. One consistent brand and design system across every market and channel. AI that's genuinely useful, but keeps people in charge. Designing the whole service, not just the screens, and measuring it on business numbers. And a design operation that scales, so the team ships faster without losing quality."
+   },
+   {
+    "q": "Pillar 1 · One brand, everywhere",
+    "a": "One design system with local settings: global patterns, local content. At WeChat Pay, the rebrand and design system took us from 600 thousand to over 1.3 million monthly active users, and cut design-to-coding time by 25%."
+   },
+   {
+    "q": "Pillar 2 · AI-native, people in charge",
+    "a": "AI helps in front of customers, behind the product, in the data and inside the design team. The AI flags, and people decide. eKYC accuracy went from 87% to 95%, and at QQ, users previewed the AI face effects and gave consent before sharing."
+   },
+   {
+    "q": "Pillar 3 · Design the service, measure the business",
+    "a": "The app, the assistant and human service work as one journey. Every journey is measured on completion, satisfaction and a business number, like activation, revenue or cost to serve. Cross-boundary volume went up 240% in a month, and at QQ, custom items brought in about 1.1 million yuan a month."
+   },
+   {
+    "q": "Pillar 4 · A design operation that scales",
+    "a": "Designers embedded in product teams, a small central team for the system and patterns, and an AI-aided pipeline. Compliance and engineering involved from day one. Man-hours down 35%, campaigns out in about 3 days, and a team of 30+ across three cities."
+   },
+   {
+    "q": "Tailor it",
+    "a": "[Trust and act: change to what matters most there, money for fintech, health data for healthcare, self-expression for social and consumer.] [Across every market: change to their scale, like five markets, or web, app and stores.] [Close with: I'd keep what customers already value, maintain consistency and control, and build their next big bet.]"
+   }
+  ],
+  "tip": "Works for any interview. Swap the parts in [brackets] to fit the company."
+ },
+ {
   "h": "From UOB’s point of view: keep, maintain, build",
   "items": [
    {
