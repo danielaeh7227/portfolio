@@ -4,6 +4,7 @@ NOTES = {
   "This is my first direct-AI case from Tencent.",
   "QQ Lenses & Effects, QQ in-app camera effects, and CM Show, a built-in 2D and 3D virtual social space.",
   "So the QQ users can take photos with special effects, create their own avatar, interact with other users, within the virtual space, get to customize their avatar and room.",
+  "The user group is mostly teenagers and students, they're hungry for new features, so we kept on creating new things for them to try on.",
   "By the way, QQ is the 2nd largest instant messaging app in China, around 500 million MAU."
  ],
  "qq-s": [
@@ -37,7 +38,8 @@ NOTES = {
  ],
  "wcp": [
   "This is my 2nd case, WeChat Pay overseas, mainly for Hong Kong and Malaysia markets, from 2021 to 2026.",
-  "I led a team of 7 designers on the product design and design operations for the e-Wallets, cross border payment and some other in-app applications too."
+  "There was lots of misunderstandings between Weixin Pay and WeChat Pay, one for China domestic market, another one for overseas markets.",
+  "So I led a team of 7 designers on the rebranding, product design and design operations for the e-Wallets, cross border payment and some other in-app applications enhancement."
  ],
  "wcp-ds1": [
   "To back up the design system, we actually built two sets of systems.",
